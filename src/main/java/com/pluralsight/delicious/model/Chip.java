@@ -1,4 +1,26 @@
 package com.pluralsight.delicious.model;
 
-public class Chip {
+import java.math.BigDecimal;
+
+public class Chip extends MenuItem{
+    private String type;
+    private static final BigDecimal PRICE = new BigDecimal("1.50");
+
+    public Chip(BigDecimal price, String description, String type) {
+        super(PRICE, description);
+        this.type = type;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+    @Override
+    public BigDecimal getPrice() {
+        return BigDecimal.ONE;
+    }
+
 }
