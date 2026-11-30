@@ -20,7 +20,7 @@
 
 ## Screenshots
 
-![The home screen](images/home-screen.png)
+![delicious-diagram.png](images/delicious-diagram.png)
 
 ![Another screen](images/[another-screen].png)
 
