@@ -18,9 +18,9 @@ public class UserInterface {
         System.out.println("\n Welcome to Deli-cious!!");
         while (true){
 
-            int command = promptForInt("""      
-              
+            int command = promptForInt("""                   
                     ~~~~~~~~~~~~~~~~~~~~~~~~~
+                    
                      Select a Number From The
                     \t Following Options
                     -------------------------
