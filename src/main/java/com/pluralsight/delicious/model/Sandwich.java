@@ -5,6 +5,8 @@ import java.util.List;
 
 public class Sandwich extends MenuItem{
     private String bread;
+    private String sauce;
+    private String side;
     private int size;
     private List<Topping> toppings;
     private boolean haveItToasted;
