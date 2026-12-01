@@ -68,6 +68,11 @@ public class UserInterface {
                 default -> System.out.println("Sorry Not An Option. Try Again!");
 
             }
+            System.out.println("""
+                    
+                    \t\tOrder Items
+                    -----------------------------------""");
+            order.orderItems();
         }while (command != 0);
     }
 
@@ -86,16 +91,16 @@ public class UserInterface {
         String drinkFlavor = promptForString("Enter Drink Flavor: ");
         Drink drink = new Drink(size, drinkFlavor);
         order.addMenuItem(drink);
-        System.out.println("-----------------------------------");
-        order.orderItems();
+//        System.out.println("-----------------------------------");
+//        order.orderItems();
     }
 
     public void addChips(){
         String chipsType = promptForString("Enter What Type of Chips: ");
         Chip chip = new Chip(chipsType);
         order.addMenuItem(chip);
-        System.out.println("-----------------------------------");
-        order.orderItems();
+//        System.out.println("-----------------------------------");
+//        order.orderItems();
     }
 
     public void checkOut(){

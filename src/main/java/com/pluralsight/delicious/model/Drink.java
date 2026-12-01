@@ -8,6 +8,9 @@ public class Drink extends MenuItem{
     private final BigDecimal SMALL = new BigDecimal("2.00");
     private final BigDecimal MEDIUM = new BigDecimal("2.50");
     private final BigDecimal LARGE = new BigDecimal("3.00");
+    private final String SIZESMALL = "Small";
+    private final String SIZEMEDIUM = "Medium";
+    private final String SIZELARGE = "Large";
 
     public Drink(BigDecimal price, String description, String size, String flavor) {
         super(price, description);
@@ -22,8 +25,14 @@ public class Drink extends MenuItem{
 
     }
 
-    public String getSize() {
-        return size;
+    public String getSize(String size) {
+        if(size.equalsIgnoreCase("small")){
+            return SIZESMALL;
+        } else if (size.equalsIgnoreCase("medium")) {
+            return SIZEMEDIUM;
+        }else{
+            return SIZELARGE;
+        }
     }
 
     public String getFlavor() {
@@ -48,7 +57,7 @@ public class Drink extends MenuItem{
     @Override
     public String toString() {
         return "Drink|" +
-                " Size: " + getSize() + '\'' +
-                " Flavor: " + getFlavor() + '\'' ;
+                " Size: " + getSize() +
+                " Flavor: " + getFlavor();
     }
 }
