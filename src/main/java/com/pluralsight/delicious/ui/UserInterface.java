@@ -14,10 +14,32 @@ public class UserInterface {
 
     public void runHomeScreen(){
 
+        //init();
+        System.out.println("Welcome to Deli-cious");
+        while (true){
+
+            int command = promptForInt("""               
+                    
+                     Select a Number From The
+                    \t Following Options
+                    -------------------------
+                     1) New Order   0) Exit
+                    -------------------------
+                    Enter Option:\s""");
+
+            switch (command){
+                case 1-> runOrderScreen();
+                case 0-> {
+                    System.out.println("\nGoodbye! Thank You For Stopping By.");
+                    System.exit(0);
+                }
+
+            }
+        }
     }
 
     public void runOrderScreen(){
-
+        System.out.println("Hello");
     }
 
     public void addSandwich(){
@@ -30,5 +52,16 @@ public class UserInterface {
 
     public void addChips(){
 
+    }
+
+    private int promptForInt(String userInput){
+        while (true) {
+            System.out.print(userInput);
+            try {
+                return Integer.parseInt(input.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("\nPlease Enter a Number Option");
+            }
+        }
     }
 }
