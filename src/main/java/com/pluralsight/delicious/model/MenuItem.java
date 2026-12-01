@@ -14,6 +14,10 @@ public abstract class MenuItem {
         this.description = description;
     }
 
+    public MenuItem(String description) {
+        this.description = description;
+    }
+
     public BigDecimal getPrice(){
         return price;
     }
