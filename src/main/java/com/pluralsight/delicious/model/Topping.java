@@ -25,7 +25,7 @@ public class Topping {
     }
 
     public String returnToppingCategory(){
-        if(Arrays.asList(meats).contains(name)){
+        if(Arrays.asList(meats).contains(name.toLowerCase().trim())){
             return category = "Meat";
         }else if(Arrays.asList(cheeses).contains(name)){
             return category = "Cheese";
