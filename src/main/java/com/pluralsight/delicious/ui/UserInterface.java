@@ -1,10 +1,10 @@
 package com.pluralsight.delicious.ui;
 
 import com.pluralsight.delicious.data.ReceiptFileManager;
-import com.pluralsight.delicious.model.Chip;
-import com.pluralsight.delicious.model.Drink;
-import com.pluralsight.delicious.model.Order;
+import com.pluralsight.delicious.model.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
@@ -77,7 +77,87 @@ public class UserInterface {
     }
 
     public void addSandwich(){
-        System.out.println("Hello");
+        List<Topping> toppingList = new ArrayList<>();
+        Topping topping = new Topping();
+        Sandwich sandwich = new Sandwich();
+        int breadChoice = promptForInt("""
+                
+                Select Your Bread:
+                  1) White
+                  2) Wheat
+                  3) Rye
+                  4) Wrap
+                Your choice:\s""");
+        String breadType = sandwich.returnBreadName(breadChoice);
+        int sandwichSize = promptForInt("""
+                
+                Select Sandwich Size:
+                  4) 4 inch
+                  8) 8 inch
+                  12) 12 inch
+                Your choice:\s""");
+        System.out.println();
+        int meatToppings;
+        do {
+            meatToppings = promptForInt("""
+                    Add a Meat (0 when you're done):
+                      1) Steak   2) Ham   3) Salami   4) Roast Beef   5) Chicken   6) Bacon
+                    Your choice:\s""");
+            String toppingName = topping.returnMeatToppingName(meatToppings);
+            topping = new Topping(toppingName);
+            toppingList.add(topping);
+        }while(meatToppings != 0);
+        System.out.println();
+        int cheeseToppings;
+        do {
+            cheeseToppings = promptForInt("""
+                    Add a Cheese (0 when you're done):
+                      1) American   2) Provolone   3) Cheddar   4) Swiss
+                    Your choice:\s""");
+            String toppingName = topping.returnCheeseToppingName(cheeseToppings);
+            topping = new Topping(toppingName);
+            toppingList.add(topping);
+        }while(cheeseToppings != 0);
+        System.out.println();
+        int regularToppings;
+        do {
+            regularToppings = promptForInt("""
+                    Add a Regular Topping (0 when you're done):
+                      1) Lettuce   2) Peppers   3) Onions   4) Tomatoes
+                      5) jalapeños 6) cucumbers 7) pickles 8) guacamole 9) mushrooms
+                    Your choice:\s""");
+            String toppingName = topping.returnCheeseToppingName(regularToppings);
+            topping = new Topping(toppingName);
+            toppingList.add(topping);
+        }while(regularToppings != 0);
+        System.out.println();
+        int sauce;
+        do {
+            sauce = promptForInt("""
+                    Add a Sauce (0 when you're done):
+                      1) Mayo   2) Mustard   3) Ketchup
+                      4) Italian   5) Thousand Island   6) Vinaigrette
+                    Your choice:\s""");
+            String sauceName = sandwich.returnSauceName(sauce);
+            topping = new Topping(sauceName);
+            toppingList.add(topping);
+        }while(sauce != 0);
+        System.out.println();
+        int sides = promptForInt("""
+                   Add a Side (0 when you're done):
+                     1) Au Jus   2) Sauce
+                   Your choice:\s""");
+        String sideName = sandwich.returnSauceName(sauce);
+        topping = new Topping(sideName);
+        toppingList.add(topping);
+        System.out.println();
+        int toastingOption = promptForInt("""
+                   Toast Sandwich?
+                     1) Yes   2) No
+                   Your choice:\s""");
+        boolean haveItToasted = sandwich.haveItToasted(toastingOption);
+        Sandwich sandwichOrder = new Sandwich(breadType, sandwichSize, toppingList, haveItToasted);
+        order.addMenuItem(sandwichOrder);
     }
 
     public void addDrink(){

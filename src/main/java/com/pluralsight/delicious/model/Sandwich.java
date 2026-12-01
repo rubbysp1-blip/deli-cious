@@ -10,6 +10,8 @@ public class Sandwich extends MenuItem{
     private int size;
     private List<Topping> toppings;
     private boolean haveItToasted;
+    private String[] breads = {"White", "Wheat", "Rye", "Wrap"};
+    private String[] sauces = {"Mayo", "Mustard", "Ketchup", "Italian", "Thousand Island", "Vinaigrette"};
     private final BigDecimal FOURINCHBREAD = new BigDecimal("5.50");
     private final BigDecimal EIGHTINCHBREAD = new BigDecimal("7.00");
     private final BigDecimal TWELVEINCHBREAD = new BigDecimal("8.50");
@@ -24,12 +26,16 @@ public class Sandwich extends MenuItem{
         this.haveItToasted = haveItToasted;
     }
 
-    public Sandwich(String description, String bread, int size, List<Topping> topping, boolean haveItToasted) {
-        super(description);
+    public Sandwich(String bread, int size, List<Topping> topping, boolean haveItToasted) {
+        super("Sandwich");
         this.bread = bread;
         this.size = size;
         this.toppings = topping;
         this.haveItToasted = haveItToasted;
+    }
+
+    public Sandwich() {
+        super("Sandwich");
     }
 
     public BigDecimal sandwichPrice(int size){
@@ -74,8 +80,56 @@ public class Sandwich extends MenuItem{
         return toppingPrice;
     }
 
+    public String returnSauceName(int prompt){
+        String sauceName = "";
+        switch (prompt){
+            case 1-> { sauceName = sauces[0];}
+            case 2-> { sauceName = sauces[1];}
+            case 3-> { sauceName = sauces[2];}
+            case 4-> { sauceName = sauces[3];}
+            case 5-> { sauceName = sauces[4];}
+            case 6-> { sauceName = sauces[5];}
+        }
+        return sauceName;
+    }
+
+    public String returnBreadName(int prompt){
+        String breadName = "";
+        switch (prompt){
+            case 1-> { breadName = sauces[0];}
+            case 2-> { breadName = sauces[1];}
+            case 3-> { breadName = sauces[2];}
+            case 4-> { breadName = sauces[3];}
+        }
+        return breadName;
+    }
+
+    public Boolean haveItToasted(int prompt){
+        boolean toasted = false;
+        if (prompt == 1) {
+            toasted = true;
+        }
+        return toasted;
+    }
+
     public String getBread() {
         return bread;
+    }
+
+    public String getSauce() {
+        return sauce;
+    }
+
+    public void setSauce(String sauce) {
+        this.sauce = sauce;
+    }
+
+    public String getSide() {
+        return side;
+    }
+
+    public void setSide(String side) {
+        this.side = side;
     }
 
     public boolean isHaveItToasted() {
@@ -91,5 +145,16 @@ public class Sandwich extends MenuItem{
     @Override
     public String getDescription(){
         return null;
+    }
+
+    @Override
+    public String toString() {
+        return "Sandwich{" +
+                "bread='" + bread + '\'' +
+                "toppings: " + toppings +
+                ", sauce='" + sauce + '\'' +
+                ", side='" + side + '\'' +
+                ", size=" + size +
+                '}';
     }
 }
