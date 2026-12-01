@@ -6,8 +6,8 @@ public class Chip extends MenuItem{
     private String type;
     private static final BigDecimal PRICE = new BigDecimal("1.50");
 
-    public Chip(BigDecimal price, String description, String type) {
-        super(PRICE, description);
+    public Chip(String type) {
+        super(PRICE, "Chips");
         this.type = type;
     }
 
@@ -23,4 +23,9 @@ public class Chip extends MenuItem{
         return BigDecimal.ONE;
     }
 
+    @Override
+    public String toString() {
+        return "Chip|" +
+                "Type:" + type;
+    }
 }

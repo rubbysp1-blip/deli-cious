@@ -22,6 +22,14 @@ public class Drink extends MenuItem{
 
     }
 
+    public String getSize() {
+        return size;
+    }
+
+    public String getFlavor() {
+        return flavor;
+    }
+
     public BigDecimal drinkPrice(String size){
         if(size.equalsIgnoreCase("small")){
             return SMALL;
@@ -40,7 +48,7 @@ public class Drink extends MenuItem{
     @Override
     public String toString() {
         return "Drink|" +
-                " Size: " + size + '\'' +
-                "Flavor:" + flavor + '\'' ;
+                " Size: " + getSize() + '\'' +
+                " Flavor: " + getFlavor() + '\'' ;
     }
 }

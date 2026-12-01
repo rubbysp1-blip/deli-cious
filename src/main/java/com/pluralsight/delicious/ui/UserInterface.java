@@ -1,6 +1,7 @@
 package com.pluralsight.delicious.ui;
 
 import com.pluralsight.delicious.data.ReceiptFileManager;
+import com.pluralsight.delicious.model.Chip;
 import com.pluralsight.delicious.model.Drink;
 import com.pluralsight.delicious.model.Order;
 
@@ -85,11 +86,16 @@ public class UserInterface {
         String drinkFlavor = promptForString("Enter Drink Flavor: ");
         Drink drink = new Drink(size, drinkFlavor);
         order.addMenuItem(drink);
+        System.out.println("-----------------------------------");
         order.orderItems();
     }
 
     public void addChips(){
-        System.out.println("Hola");
+        String chipsType = promptForString("Enter What Type of Chips: ");
+        Chip chip = new Chip(chipsType);
+        order.addMenuItem(chip);
+        System.out.println("-----------------------------------");
+        order.orderItems();
     }
 
     public void checkOut(){
