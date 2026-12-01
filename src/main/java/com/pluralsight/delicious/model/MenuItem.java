@@ -19,6 +19,6 @@ public abstract class MenuItem {
     }
 
     public String getDescription() {
-        return null;
+        return description;
     }
 }
