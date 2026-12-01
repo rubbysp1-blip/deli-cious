@@ -15,11 +15,12 @@ public class UserInterface {
     public void runHomeScreen(){
 
         //init();
-        System.out.println("Welcome to Deli-cious");
+        System.out.println("\n Welcome to Deli-cious!!");
         while (true){
 
-            int command = promptForInt("""               
-                    
+            int command = promptForInt("""      
+              
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~
                      Select a Number From The
                     \t Following Options
                     -------------------------
@@ -39,19 +40,47 @@ public class UserInterface {
     }
 
     public void runOrderScreen(){
-        System.out.println("Hello");
+        int command;
+        do {
+            command = promptForInt("""               
+                    
+                                           Order
+                    ---------------------------------------------------
+                      1) Add a Sandwich   2) Add a Drink   3) Add Chips
+                      4) Checkout         0) Cancel Order
+                    ---------------------------------------------------
+                    Enter Option:\s""");
+
+            switch (command) {
+                case 1 -> addSandwich();
+                case 2 -> addDrink();
+                case 3 -> addChips();
+                case 4 -> checkOut();
+                case 0 -> {
+                    //Cancel order and go back to home screen
+                    System.out.println("\nOrder Was Canceled");
+                    runHomeScreen();
+                }
+                default -> System.out.println("Sorry Not An Option. Try Again!");
+
+            }
+        }while (command != 0);
     }
 
     public void addSandwich(){
-
+        System.out.println("Hello");
     }
 
     public void addDrink(){
-
+        System.out.println("Hi");
     }
 
     public void addChips(){
+        System.out.println("Hola");
+    }
 
+    public void checkOut(){
+        System.out.println("Ola");
     }
 
     private int promptForInt(String userInput){
