@@ -1,12 +1,15 @@
 package com.pluralsight.delicious.ui;
 
 import com.pluralsight.delicious.data.ReceiptFileManager;
+import com.pluralsight.delicious.model.Drink;
+import com.pluralsight.delicious.model.Order;
 
 import java.util.Scanner;
 
 public class UserInterface {
     public Scanner input = new Scanner(System.in);
     private ReceiptFileManager receiptFileManager;
+    private Order order = new Order();
 
     public UserInterface() {
         receiptFileManager = new ReceiptFileManager();
@@ -72,7 +75,17 @@ public class UserInterface {
     }
 
     public void addDrink(){
-        System.out.println("Hi");
+        String size = promptForDrinkSizeString("""
+                
+                Choose Drink Size
+                - Small
+                - Medium
+                - Large
+                Enter size:\s""");
+        String drinkFlavor = promptForString("Enter Drink Flavor: ");
+        Drink drink = new Drink(size, drinkFlavor);
+        order.addMenuItem(drink);
+        order.orderItems();
     }
 
     public void addChips(){
@@ -81,6 +94,37 @@ public class UserInterface {
 
     public void checkOut(){
         System.out.println("Ola");
+    }
+
+    private String promptForDrinkSizeString(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String answer = input.nextLine().trim();
+            boolean drinkSizes = answer.equalsIgnoreCase("small") || answer.equalsIgnoreCase("medium") || answer.equalsIgnoreCase("large");
+            if (answer.isEmpty()) {
+                System.out.println("This can't be blank.");
+            } else if (answer.contains("|")) {
+                System.out.println("Please don't use the | character.");
+            } else if (!drinkSizes){
+                System.out.println("Please enter the proper drink size.");
+            }else {
+                return answer;
+            }
+        }
+    }
+
+    private String promptForString(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String answer = input.nextLine().trim();
+            if (answer.isEmpty()) {
+                System.out.println("This can't be blank.");
+            } else if (answer.contains("|")) {
+                System.out.println("Please don't use the | character.");
+            }else {
+                return answer;
+            }
+        }
     }
 
     private int promptForInt(String userInput){

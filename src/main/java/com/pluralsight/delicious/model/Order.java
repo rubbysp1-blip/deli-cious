@@ -23,4 +23,10 @@ public class Order {
         }
         return totalPrice;
     }
+
+    public void orderItems(){
+        for(MenuItem menuItem : menuItems){
+            System.out.println(menuItem);
+        }
+    }
 }
