@@ -24,15 +24,18 @@ public class Order {
         return totalPrice;
     }
 
-    public void orderItems(){
+    public String orderItems(){
         if(!menuItems.isEmpty()) {
+            String result = "";
             for(MenuItem menuItem : menuItems){
-                System.out.println(menuItem + " " +
-                        String.format("Price: %22s%n", "$" + menuItem.getPrice()));
-
+                result += menuItem + " " +
+                        String.format("Price: %22s%n", "$" + menuItem.getPrice() + "\n");
+//                System.out.println(menuItem + " " +
+//                        String.format("Price: %22s%n", "$" + menuItem.getPrice()));
             }
+            return result;
         }else{
-            System.out.println(" No Items Added To This Order :) ");
+            return " No Items Added To This Order :) ";
         }
     }
 }

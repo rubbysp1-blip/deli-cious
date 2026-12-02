@@ -1,0 +1,10 @@
+Drink
+  Size: Medium
+  Flavor: Sprite
+ Price:                 $2.50
+
+Chip
+  Type: Spicy Doritos
+ Price:                 $1.50
+
+4.00

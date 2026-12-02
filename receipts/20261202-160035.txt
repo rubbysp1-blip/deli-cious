@@ -1,0 +1,9 @@
+Drink
+  Size: Large
+  Flavor: Cherry Cola
+ 
+Price:                  $3.00
+Chip
+  Type: Doritos
+ 
+Price:                  $1.50

@@ -13,7 +13,7 @@ public class UserInterface {
     private Order order = new Order();
 
     public UserInterface() {
-        receiptFileManager = new ReceiptFileManager();
+        //receiptFileManager = new ReceiptFileManager();
     }
 
     public void runHomeScreen(){
@@ -46,8 +46,7 @@ public class UserInterface {
     public void runOrderScreen(){
         int command;
         do {
-            command = promptForInt("""               
-                    
+            command = promptForInt("""                  
                                            Order
                     ---------------------------------------------------
                       1) Add a Sandwich   2) Add a Drink   3) Add Chips
@@ -71,10 +70,12 @@ public class UserInterface {
 
             }
             if(command >= 1 && command <= 3){
-                System.out.println("================================\n" +
-                        "          ORDER DETAILS\n" +
-                        "================================");
-                order.orderItems();
+                System.out.println("""
+                        
+                        ================================
+                                  ORDER DETAILS
+                        ================================""");
+                System.out.println(order.orderItems());
                 //System.out.println(order.getTotalPrice());
             }
         }while (command != 0);
@@ -228,10 +229,22 @@ public class UserInterface {
                 ================================
                           ORDER DETAILS
                 ================================""");
-        order.orderItems();
+        System.out.println(order.orderItems());
         System.out.println("================================\n" +
                 "          Total: " + order.getTotalPrice());
-        int confirmCancelOrder = promptForIntMenuOption("  1) Confirm   2)Cancel Order", 1, 2);
+        int confirmCancelOrder = promptForIntMenuOption("""
+                 
+                 Would You Like To Confirm or Cancel Order:
+                 1) Confirm   2)Cancel Order
+                 Enter Option:\s""", 1, 2);
+        if(confirmCancelOrder == 1){
+            receiptFileManager = new ReceiptFileManager(order);
+            receiptFileManager.saveReceipt();
+            runHomeScreen();
+        }else{
+            order = new Order();
+            runHomeScreen();
+        }
     }
 
     private String promptForDrinkSizeString(String prompt) {
