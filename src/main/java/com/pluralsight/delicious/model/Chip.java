@@ -20,7 +20,7 @@ public class Chip extends MenuItem{
     }
     @Override
     public BigDecimal getPrice() {
-        return BigDecimal.ONE;
+        return PRICE;
     }
 
     @Override

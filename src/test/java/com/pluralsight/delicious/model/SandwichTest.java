@@ -16,7 +16,7 @@ class SandwichTest {
         List<Topping> toppings = new ArrayList<>();
         toppings.add(topping);
 
-        Sandwich sandwich = new Sandwich( "Wheat", 4, toppings, true);
+        Sandwich sandwich = new Sandwich( 2, 4, toppings, true);
 
         assertEquals(new BigDecimal("1.00"),sandwich.toppingPrice());
     }
@@ -27,7 +27,7 @@ class SandwichTest {
         List<Topping> toppings = new ArrayList<>();
         toppings.add(topping);
 
-        Sandwich sandwich = new Sandwich("Wheat", 4, toppings, true);
+        Sandwich sandwich = new Sandwich(2, 4, toppings, true);
 
         assertEquals(new BigDecimal("0.75"),sandwich.toppingPrice());
     }
@@ -40,8 +40,21 @@ class SandwichTest {
         toppings.add(topping);
         toppings.add(topping2);
 
-        Sandwich sandwich = new Sandwich("Wheat", 4, toppings, true);
+        Sandwich sandwich = new Sandwich(2, 4, toppings, true);
 
         assertEquals(new BigDecimal("1.75"),sandwich.toppingPrice());
+    }
+
+    @Test
+    void getPrice_shouldReturnSandwichTotalPrice() {
+        Topping topping = new Topping(true, "american");
+        Topping topping2 = new Topping(true, "ham");
+        List<Topping> toppings = new ArrayList<>();
+        toppings.add(topping);
+        toppings.add(topping2);
+
+        Sandwich sandwich = new Sandwich(2, 4, toppings, true);
+
+        assertEquals(new BigDecimal("7.25"),sandwich.getPrice());
     }
 }

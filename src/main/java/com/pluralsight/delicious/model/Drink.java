@@ -39,7 +39,18 @@ public class Drink extends MenuItem{
         return flavor;
     }
 
-    public BigDecimal drinkPrice(String size){
+//    public BigDecimal drinkPrice(){
+//        if(size.equalsIgnoreCase("small")){
+//            return SMALL;
+//        }else if(size.equalsIgnoreCase("medium")){
+//            return MEDIUM;
+//        }else{
+//            return LARGE;
+//        }
+//    }
+
+    @Override
+    public BigDecimal getPrice() {
         if(size.equalsIgnoreCase("small")){
             return SMALL;
         }else if(size.equalsIgnoreCase("medium")){
@@ -47,11 +58,6 @@ public class Drink extends MenuItem{
         }else{
             return LARGE;
         }
-    }
-
-    @Override
-    public BigDecimal getPrice() {
-        return BigDecimal.ONE;
     }
 
     @Override

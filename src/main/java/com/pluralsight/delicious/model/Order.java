@@ -26,7 +26,7 @@ public class Order {
 
     public void orderItems(){
         for(MenuItem menuItem : menuItems){
-            System.out.println(menuItem);
+            System.out.println(menuItem + " " + menuItem.getPrice());
         }
     }
 }

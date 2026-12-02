@@ -63,6 +63,7 @@ public class UserInterface {
                 case 0 -> {
                     //Cancel order and go back to home screen
                     System.out.println("\nOrder Was Canceled");
+                    order = new Order();
                     runHomeScreen();
                 }
                 default -> System.out.println("Sorry Not An Option. Try Again!");
@@ -73,6 +74,7 @@ public class UserInterface {
                     \t\tOrder Items
                     -----------------------------------""");
             order.orderItems();
+            System.out.println(order.getTotalPrice());
         }while (command != 0);
     }
 
@@ -88,7 +90,7 @@ public class UserInterface {
                   3) Rye
                   4) Wrap
                 Your choice:\s""");
-        String breadType = sandwich.returnBreadName(breadChoice);
+        //String breadType = sandwich.returnBreadName(breadChoice);
         int sandwichSize = promptForInt("""
                 
                 Select Sandwich Size:
@@ -147,7 +149,7 @@ public class UserInterface {
                    Add a Side (0 when you're done):
                      1) Au Jus   2) Sauce
                    Your choice:\s""");
-        String sideName = sandwich.returnSauceName(sauce);
+        String sideName = sandwich.returnSauceName(sides);
         topping = new Topping(sideName);
         toppingList.add(topping);
         System.out.println();
@@ -156,8 +158,9 @@ public class UserInterface {
                      1) Yes   2) No
                    Your choice:\s""");
         boolean haveItToasted = sandwich.haveItToasted(toastingOption);
-        Sandwich sandwichOrder = new Sandwich(breadType, sandwichSize, toppingList, haveItToasted);
+        Sandwich sandwichOrder = new Sandwich(breadChoice, sandwichSize, toppingList, haveItToasted);
         order.addMenuItem(sandwichOrder);
+
     }
 
     public void addDrink(){

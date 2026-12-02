@@ -4,10 +4,11 @@ import java.math.BigDecimal;
 import java.util.List;
 
 public class Sandwich extends MenuItem{
-    private String bread;
+    private int bread;
     private String sauce;
     private String side;
     private int size;
+    private BigDecimal sandwichPrice;
     private List<Topping> toppings;
     private boolean haveItToasted;
     private String[] breads = {"White", "Wheat", "Rye", "Wrap"};
@@ -18,7 +19,7 @@ public class Sandwich extends MenuItem{
     private final BigDecimal REGULARTOPPINGCHARGE = BigDecimal.ZERO;
 
 
-    public Sandwich(BigDecimal price, String description, String bread, int size, List<Topping> topping, boolean haveItToasted) {
+    public Sandwich(BigDecimal price, String description, int bread, int size, List<Topping> topping, boolean haveItToasted) {
         super(price, description);
         this.bread = bread;
         this.size = size;
@@ -26,7 +27,7 @@ public class Sandwich extends MenuItem{
         this.haveItToasted = haveItToasted;
     }
 
-    public Sandwich(String bread, int size, List<Topping> topping, boolean haveItToasted) {
+    public Sandwich(int bread, int size, List<Topping> topping, boolean haveItToasted) {
         super("Sandwich");
         this.bread = bread;
         this.size = size;
@@ -38,15 +39,7 @@ public class Sandwich extends MenuItem{
         super("Sandwich");
     }
 
-    public BigDecimal sandwichPrice(int size){
-        BigDecimal sandwichPrice = BigDecimal.ZERO;
-        switch (size){
-            case 4-> sandwichPrice = FOURINCHBREAD;
-            case 8-> sandwichPrice = EIGHTINCHBREAD;
-            case 12-> sandwichPrice = TWELVEINCHBREAD;
-        }
-        return sandwichPrice;
-    }
+
 
     public BigDecimal toppingPrice(){
         BigDecimal toppingPrice = BigDecimal.ZERO;
@@ -93,13 +86,13 @@ public class Sandwich extends MenuItem{
         return sauceName;
     }
 
-    public String returnBreadName(int prompt){
+    public String returnBreadName(){
         String breadName = "";
-        switch (prompt){
-            case 1-> { breadName = sauces[0];}
-            case 2-> { breadName = sauces[1];}
-            case 3-> { breadName = sauces[2];}
-            case 4-> { breadName = sauces[3];}
+        switch (bread){
+            case 1-> { breadName = breads[0];}
+            case 2-> { breadName = breads[1];}
+            case 3-> { breadName = breads[2];}
+            case 4-> { breadName = breads[3];}
         }
         return breadName;
     }
@@ -112,7 +105,7 @@ public class Sandwich extends MenuItem{
         return toasted;
     }
 
-    public String getBread() {
+    public int getBread() {
         return bread;
     }
 
@@ -132,14 +125,25 @@ public class Sandwich extends MenuItem{
         this.side = side;
     }
 
+    public BigDecimal setSandwichPrice(){
+        sandwichPrice = BigDecimal.ZERO;
+        switch (size){
+            case 4-> sandwichPrice = FOURINCHBREAD;
+            case 8-> sandwichPrice = EIGHTINCHBREAD;
+            case 12-> sandwichPrice = TWELVEINCHBREAD;
+        }
+        return sandwichPrice;
+    }
+
     public boolean isHaveItToasted() {
         return haveItToasted;
     }
 
     @Override
     public BigDecimal getPrice(){
-
-        return BigDecimal.ONE;
+        BigDecimal sandwichTotalPrice = BigDecimal.ZERO;
+        sandwichTotalPrice = sandwichTotalPrice.add(toppingPrice()).add(setSandwichPrice());
+        return sandwichTotalPrice;
     }
 
     @Override
