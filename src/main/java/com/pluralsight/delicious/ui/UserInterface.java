@@ -68,12 +68,15 @@ public class UserInterface {
                 }
                 default -> System.out.println("Sorry Not An Option. Try Again!");
 
+
             }
-            System.out.println("================================\n" +
-                    "          ORDER DETAILS\n" +
-                    "================================");
-                    order.orderItems();
-            //System.out.println(order.getTotalPrice());
+            if(command >= 1 && command <= 4){
+                System.out.println("================================\n" +
+                        "          ORDER DETAILS\n" +
+                        "================================");
+                order.orderItems();
+                //System.out.println(order.getTotalPrice());
+            }
         }while (command != 0);
     }
 
@@ -89,9 +92,9 @@ public class UserInterface {
                   2) Wheat
                   3) Rye
                   4) Wrap
-                Your choice:\s""",4);
+                Your choice:\s""",0,4);
         //String breadType = sandwich.returnBreadName(breadChoice);
-        int sandwichSize = promptForInt("""
+        int sandwichSize = promptForIntSize("""
                 
                 Select Sandwich Size:
                   4) 4 inch
@@ -104,7 +107,7 @@ public class UserInterface {
             meatToppings = promptForIntMenuOption("""
                     Add a Meat (0 when you're done):
                       1) Steak   2) Ham   3) Salami   4) Roast Beef   5) Chicken   6) Bacon
-                    Your choice:\s""",6);
+                    Your choice:\s""",0,6);
             switch (meatToppings){
                 case 1,2,3,4,5,6->{
                     String toppingName = topping.returnMeatToppingName(meatToppings);
@@ -119,7 +122,7 @@ public class UserInterface {
             cheeseToppings = promptForIntMenuOption("""
                     Add a Cheese (0 when you're done):
                       1) American   2) Provolone   3) Cheddar   4) Swiss
-                    Your choice:\s""",4);
+                    Your choice:\s""",0,4);
             switch (cheeseToppings){
                 case 1,2,3,4->{
                     String toppingName = topping.returnCheeseToppingName(cheeseToppings);
@@ -135,7 +138,7 @@ public class UserInterface {
                     Add a Regular Topping (0 when you're done):
                       1) Lettuce   2) Peppers   3) Onions   4) Tomatoes
                       5) jalapeños 6) cucumbers 7) pickles 8) guacamole 9) mushrooms
-                    Your choice:\s""",9);
+                    Your choice:\s""",0,9);
             switch (regularToppings){
                 case 1,2,3,4,5,6,7,8,9->{
                     String toppingName = topping.returnRegularToppingName(regularToppings);
@@ -151,7 +154,7 @@ public class UserInterface {
                     Add a Sauce (0 when you're done):
                       1) Mayo   2) Mustard   3) Ketchup
                       4) Italian   5) Thousand Island   6) Vinaigrette
-                    Your choice:\s""",6);
+                    Your choice:\s""",0,6);
             //String sauceName = sandwich.returnSauceName(sauce);
 //            String sauceName = sandwich.getSauce();
 //            topping = new Topping(sauceName);
@@ -161,7 +164,7 @@ public class UserInterface {
         int sides = promptForIntMenuOption("""
                    Add a Side (0 when you're done):
                      1) Au Jus   2) Sauce
-                   Your choice:\s""",2);
+                   Your choice:\s""",1,2);
         String sideName = sandwich.returnSideName(sides);
         topping = new Topping(sideName);
         toppingList.add(topping);
@@ -169,7 +172,7 @@ public class UserInterface {
         int toastingOption = promptForIntMenuOption("""
                    Toast Sandwich?
                      1) Yes   2) No
-                   Your choice:\s""",2);
+                   Your choice:\s""",1,2);
         //boolean haveItToasted = sandwich.haveItToasted(toastingOption);
         Sandwich sandwichOrder = new Sandwich(breadChoice, sandwichSize, toppingList, sauceChoice, toastingOption);
         order.addMenuItem(sandwichOrder);
@@ -245,15 +248,14 @@ public class UserInterface {
         }
     }
 
-    private int promptForIntMenuOption(String userInput, int maximum){
+    private int promptForIntMenuOption(String userInput, int minimum, int maximum){
         while (true) {
-            int minimum = 1;
             int numberChoice = promptForInt(userInput);
             if(numberChoice >= minimum && numberChoice <= maximum){
                 return numberChoice;
 
             }
-            System.out.printf("\nPlease Enter a Number Option %d and %d.", minimum, maximum);
+            System.out.printf("\nPlease Enter a Number Option %d through %d.\n", minimum, maximum);
         }
     }
 
