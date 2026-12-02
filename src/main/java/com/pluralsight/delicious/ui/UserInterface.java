@@ -128,16 +128,23 @@ public class UserInterface {
         }while(meatToppings != 0);
         System.out.println();
         int cheeseToppings;
+        String extraCheese;
         do {
+            String toppingName = "";
             cheeseToppings = promptForIntMenuOption("""
                     Add a Cheese (0 when you're done):
                       1) American   2) Provolone   3) Cheddar   4) Swiss
                     Your choice:\s""",0,4);
             switch (cheeseToppings){
                 case 1,2,3,4->{
-                    String toppingName = topping.returnCheeseToppingName(cheeseToppings);
-                    topping = new Topping(toppingName);
-                    toppingList.add(topping);
+                    toppingName = topping.returnCheeseToppingName(cheeseToppings);
+                    toppingList.add(new Topping(toppingName));
+                }
+            }
+            if(cheeseToppings >= 1 && cheeseToppings <= 4) {
+                extraCheese = promptForYesNoMenuOption("Extra " + toppingName + " ? (y/n): ");
+                if (extraCheese.toLowerCase().trim().equals("y")) {
+                    extraTopping.add(new Topping(toppingName));
                 }
             }
         }while(cheeseToppings != 0);
@@ -152,8 +159,7 @@ public class UserInterface {
             switch (regularToppings){
                 case 1,2,3,4,5,6,7,8,9->{
                     String toppingName = topping.returnRegularToppingName(regularToppings);
-                    topping = new Topping(toppingName);
-                    toppingList.add(topping);
+                    toppingList.add(new Topping(toppingName));
                 }
             }
         }while(regularToppings != 0);
