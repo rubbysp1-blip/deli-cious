@@ -10,7 +10,7 @@ import java.util.Scanner;
 public class UserInterface {
     public Scanner input = new Scanner(System.in);
     private ReceiptFileManager receiptFileManager;
-    private Order order = new Order();
+    private Order order;
 
     public UserInterface() {
         receiptFileManager = new ReceiptFileManager();
@@ -80,6 +80,7 @@ public class UserInterface {
 
     public void addSandwich(){
         List<Topping> toppingList = new ArrayList<>();
+        order = new Order();
         Topping topping = new Topping();
         Sandwich sandwich = new Sandwich();
         int breadChoice = promptForInt("""
@@ -105,9 +106,13 @@ public class UserInterface {
                     Add a Meat (0 when you're done):
                       1) Steak   2) Ham   3) Salami   4) Roast Beef   5) Chicken   6) Bacon
                     Your choice:\s""");
-            String toppingName = topping.returnMeatToppingName(meatToppings);
-            topping = new Topping(toppingName);
-            toppingList.add(topping);
+            switch (meatToppings){
+                case 1,2,3,4,5,6->{
+                    String toppingName = topping.returnMeatToppingName(meatToppings);
+                    topping = new Topping(toppingName);
+                    toppingList.add(topping);
+                }
+            }
         }while(meatToppings != 0);
         System.out.println();
         int cheeseToppings;
@@ -116,9 +121,13 @@ public class UserInterface {
                     Add a Cheese (0 when you're done):
                       1) American   2) Provolone   3) Cheddar   4) Swiss
                     Your choice:\s""");
-            String toppingName = topping.returnCheeseToppingName(cheeseToppings);
-            topping = new Topping(toppingName);
-            toppingList.add(topping);
+            switch (cheeseToppings){
+                case 1,2,3,4->{
+                    String toppingName = topping.returnCheeseToppingName(cheeseToppings);
+                    topping = new Topping(toppingName);
+                    toppingList.add(topping);
+                }
+            }
         }while(cheeseToppings != 0);
         System.out.println();
         int regularToppings;
@@ -128,9 +137,13 @@ public class UserInterface {
                       1) Lettuce   2) Peppers   3) Onions   4) Tomatoes
                       5) jalapeños 6) cucumbers 7) pickles 8) guacamole 9) mushrooms
                     Your choice:\s""");
-            String toppingName = topping.returnCheeseToppingName(regularToppings);
-            topping = new Topping(toppingName);
-            toppingList.add(topping);
+            switch (regularToppings){
+                case 1,2,3,4,5,6,7,8,9->{
+                    String toppingName = topping.returnRegularToppingName(regularToppings);
+                    topping = new Topping(toppingName);
+                    toppingList.add(topping);
+                }
+            }
         }while(regularToppings != 0);
         System.out.println();
         //int sauce;
@@ -141,9 +154,9 @@ public class UserInterface {
                       4) Italian   5) Thousand Island   6) Vinaigrette
                     Your choice:\s""");
             //String sauceName = sandwich.returnSauceName(sauce);
-            String sauceName = sandwich.getSauce();
-            topping = new Topping(sauceName);
-            toppingList.add(topping);
+//            String sauceName = sandwich.getSauce();
+//            topping = new Topping(sauceName);
+//            toppingList.add(topping);
         //}while(sauce != 0);
         System.out.println();
         int sides = promptForInt("""

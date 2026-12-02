@@ -46,7 +46,7 @@ public class Sandwich extends MenuItem{
     public BigDecimal toppingPrice(){
         BigDecimal toppingPrice = BigDecimal.ZERO;
         for(Topping topping : toppings){
-            if(topping.isPremium()){
+            //if(topping.isPremium()){
                 if(size == 4 && topping.returnToppingCategory().equalsIgnoreCase("meat")){
                     toppingPrice = toppingPrice.add(new BigDecimal("1.00"));
                 }else if(size == 4 && topping.returnToppingCategory().equalsIgnoreCase("cheese")){
@@ -70,23 +70,10 @@ public class Sandwich extends MenuItem{
                 }else if(size == 12 && topping.returnToppingCategory().equalsIgnoreCase("regular")){
                     toppingPrice = toppingPrice.add(REGULARTOPPINGCHARGE);
                 }
-            }
+            //}
         }
         return toppingPrice;
     }
-
-//    public String returnSauceName(int prompt){
-//        String sauceName = "";
-//        switch (prompt){
-//            case 1-> { sauceName = sauces[0];}
-//            case 2-> { sauceName = sauces[1];}
-//            case 3-> { sauceName = sauces[2];}
-//            case 4-> { sauceName = sauces[3];}
-//            case 5-> { sauceName = sauces[4];}
-//            case 6-> { sauceName = sauces[5];}
-//        }
-//        return sauceName;
-//    }
 
     public String returnSideName(int prompt){
         String sideName = "";
@@ -97,7 +84,7 @@ public class Sandwich extends MenuItem{
         return sideName;
     }
 
-    public String returnBreadName(){
+    public String getBreadName(){
         String breadName = "";
         switch (bread){
             case 1-> { breadName = breads[0];}
@@ -174,12 +161,11 @@ public class Sandwich extends MenuItem{
 
     @Override
     public String toString() {
-        return "Sandwich{" +
-                "bread='" + bread + '\'' +
-                "toppings: " + toppings +
-                ", sauce='" + sauce + '\'' +
-                ", side='" + side + '\'' +
-                ", size=" + size +
-                '}';
+        return "Sandwich|" +
+                " bread: " + getBreadName() + '\'' +
+                " toppings: " + toppings +
+                " sauce: " + getSauce() + '\'' +
+                " side: " + side + '\'' +
+                " size: " + size + "\"";
     }
 }

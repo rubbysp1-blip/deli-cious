@@ -38,4 +38,5 @@ class UserInterfaceTest {
 
         assertEquals(true, sandwichOrder.haveItToasted());
     }
+
 }
