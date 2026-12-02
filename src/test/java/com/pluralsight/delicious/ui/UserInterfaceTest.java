@@ -13,13 +13,29 @@ class UserInterfaceTest {
 
     @Test
     void addSandwich_shouldReturnSandwich() {
+        List<Topping> toppings = new ArrayList<>();
+        Sandwich sandwichOrder = new Sandwich(2, 4, toppings, 1, 1);
         Topping topping = new Topping(true, "american");
         Topping topping2 = new Topping(true, "ham");
-        List<Topping> toppings = new ArrayList<>();
+
         toppings.add(topping);
         toppings.add(topping2);
-        Sandwich sandwichOrder = new Sandwich(2, 4, toppings, true);
 
-        assertEquals("Wheat", sandwichOrder.returnBreadName());
+
+        assertEquals("sauce", sandwichOrder.returnSideName(2));
+    }
+
+    @Test
+    void returnHaveItToasted_shouldReturnToasted() {
+        List<Topping> toppings = new ArrayList<>();
+        Sandwich sandwichOrder = new Sandwich(2, 4, toppings, 1, 1);
+        Topping topping = new Topping(true, "american");
+        Topping topping2 = new Topping(true, "ham");
+
+        toppings.add(topping);
+        toppings.add(topping2);
+
+
+        assertEquals(true, sandwichOrder.haveItToasted());
     }
 }

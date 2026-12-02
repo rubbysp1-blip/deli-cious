@@ -5,12 +5,13 @@ import java.util.List;
 
 public class Sandwich extends MenuItem{
     private int bread;
-    private String sauce;
+    private int sauce;
     private String side;
     private int size;
     private BigDecimal sandwichPrice;
     private List<Topping> toppings;
-    private boolean haveItToasted;
+    private int haveItToasted;
+    private String[] sides = {"au jus", "sauce"};
     private String[] breads = {"White", "Wheat", "Rye", "Wrap"};
     private String[] sauces = {"Mayo", "Mustard", "Ketchup", "Italian", "Thousand Island", "Vinaigrette"};
     private final BigDecimal FOURINCHBREAD = new BigDecimal("5.50");
@@ -19,7 +20,7 @@ public class Sandwich extends MenuItem{
     private final BigDecimal REGULARTOPPINGCHARGE = BigDecimal.ZERO;
 
 
-    public Sandwich(BigDecimal price, String description, int bread, int size, List<Topping> topping, boolean haveItToasted) {
+    public Sandwich(BigDecimal price, String description, int bread, int size, List<Topping> topping, int haveItToasted) {
         super(price, description);
         this.bread = bread;
         this.size = size;
@@ -27,11 +28,12 @@ public class Sandwich extends MenuItem{
         this.haveItToasted = haveItToasted;
     }
 
-    public Sandwich(int bread, int size, List<Topping> topping, boolean haveItToasted) {
+    public Sandwich(int bread, int size, List<Topping> topping, int sauce, int haveItToasted) {
         super("Sandwich");
         this.bread = bread;
         this.size = size;
         this.toppings = topping;
+        this.sauce = sauce;
         this.haveItToasted = haveItToasted;
     }
 
@@ -73,17 +75,26 @@ public class Sandwich extends MenuItem{
         return toppingPrice;
     }
 
-    public String returnSauceName(int prompt){
-        String sauceName = "";
+//    public String returnSauceName(int prompt){
+//        String sauceName = "";
+//        switch (prompt){
+//            case 1-> { sauceName = sauces[0];}
+//            case 2-> { sauceName = sauces[1];}
+//            case 3-> { sauceName = sauces[2];}
+//            case 4-> { sauceName = sauces[3];}
+//            case 5-> { sauceName = sauces[4];}
+//            case 6-> { sauceName = sauces[5];}
+//        }
+//        return sauceName;
+//    }
+
+    public String returnSideName(int prompt){
+        String sideName = "";
         switch (prompt){
-            case 1-> { sauceName = sauces[0];}
-            case 2-> { sauceName = sauces[1];}
-            case 3-> { sauceName = sauces[2];}
-            case 4-> { sauceName = sauces[3];}
-            case 5-> { sauceName = sauces[4];}
-            case 6-> { sauceName = sauces[5];}
+            case 1-> { sideName = sides[0];}
+            case 2-> { sideName = sides[1];}
         }
-        return sauceName;
+        return sideName;
     }
 
     public String returnBreadName(){
@@ -97,9 +108,9 @@ public class Sandwich extends MenuItem{
         return breadName;
     }
 
-    public Boolean haveItToasted(int prompt){
+    public Boolean haveItToasted(){
         boolean toasted = false;
-        if (prompt == 1) {
+        if (haveItToasted == 1) {
             toasted = true;
         }
         return toasted;
@@ -110,12 +121,22 @@ public class Sandwich extends MenuItem{
     }
 
     public String getSauce() {
-        return sauce;
+        String sauceName = "";
+        switch (sauce){
+            case 1-> { sauceName = sauces[0];}
+            case 2-> { sauceName = sauces[1];}
+            case 3-> { sauceName = sauces[2];}
+            case 4-> { sauceName = sauces[3];}
+            case 5-> { sauceName = sauces[4];}
+            case 6-> { sauceName = sauces[5];}
+        }
+        return sauceName;
+
     }
 
-    public void setSauce(String sauce) {
-        this.sauce = sauce;
-    }
+//    public void setSauce(String sauce) {
+//        this.sauce = sauce;
+//    }
 
     public String getSide() {
         return side;
@@ -135,9 +156,9 @@ public class Sandwich extends MenuItem{
         return sandwichPrice;
     }
 
-    public boolean isHaveItToasted() {
-        return haveItToasted;
-    }
+//    public int isHaveItToasted() {
+//        return haveItToasted;
+//    }
 
     @Override
     public BigDecimal getPrice(){

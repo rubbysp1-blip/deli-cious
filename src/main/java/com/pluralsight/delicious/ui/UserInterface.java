@@ -133,23 +133,24 @@ public class UserInterface {
             toppingList.add(topping);
         }while(regularToppings != 0);
         System.out.println();
-        int sauce;
-        do {
-            sauce = promptForInt("""
+        //int sauce;
+        //do {
+        int sauceChoice = promptForInt("""
                     Add a Sauce (0 when you're done):
                       1) Mayo   2) Mustard   3) Ketchup
                       4) Italian   5) Thousand Island   6) Vinaigrette
                     Your choice:\s""");
-            String sauceName = sandwich.returnSauceName(sauce);
+            //String sauceName = sandwich.returnSauceName(sauce);
+            String sauceName = sandwich.getSauce();
             topping = new Topping(sauceName);
             toppingList.add(topping);
-        }while(sauce != 0);
+        //}while(sauce != 0);
         System.out.println();
         int sides = promptForInt("""
                    Add a Side (0 when you're done):
                      1) Au Jus   2) Sauce
                    Your choice:\s""");
-        String sideName = sandwich.returnSauceName(sides);
+        String sideName = sandwich.returnSideName(sides);
         topping = new Topping(sideName);
         toppingList.add(topping);
         System.out.println();
@@ -157,8 +158,8 @@ public class UserInterface {
                    Toast Sandwich?
                      1) Yes   2) No
                    Your choice:\s""");
-        boolean haveItToasted = sandwich.haveItToasted(toastingOption);
-        Sandwich sandwichOrder = new Sandwich(breadChoice, sandwichSize, toppingList, haveItToasted);
+        //boolean haveItToasted = sandwich.haveItToasted(toastingOption);
+        Sandwich sandwichOrder = new Sandwich(breadChoice, sandwichSize, toppingList, sauceChoice, toastingOption);
         order.addMenuItem(sandwichOrder);
 
     }
