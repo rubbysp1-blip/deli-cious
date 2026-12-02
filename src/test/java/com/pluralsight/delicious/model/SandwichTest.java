@@ -14,9 +14,10 @@ class SandwichTest {
     void toppingPrice_shouldReturnMeatPrice() {
         Topping topping = new Topping("roast beef");
         List<Topping> toppings = new ArrayList<>();
+        List<Topping> extraTopping = new ArrayList<>();
         toppings.add(topping);
 
-        Sandwich sandwich = new Sandwich( 2, 4, toppings, 1, 1);
+        Sandwich sandwich = new Sandwich( 2, 4, toppings, extraTopping,1, 1);
 
         assertEquals(new BigDecimal("1.00"),sandwich.toppingPrice());
     }
@@ -25,9 +26,10 @@ class SandwichTest {
     void toppingPrice_shouldReturnCheesePrice() {
         Topping topping = new Topping("american");
         List<Topping> toppings = new ArrayList<>();
+        List<Topping> extraTopping = new ArrayList<>();
         toppings.add(topping);
 
-        Sandwich sandwich = new Sandwich(2, 4, toppings, 1, 1);
+        Sandwich sandwich = new Sandwich(2, 4, toppings, extraTopping,1, 1);
 
         assertEquals(new BigDecimal("0.75"),sandwich.toppingPrice());
     }
@@ -37,10 +39,11 @@ class SandwichTest {
         Topping topping = new Topping("american");
         Topping topping2 = new Topping("ham");
         List<Topping> toppings = new ArrayList<>();
+        List<Topping> extraTopping = new ArrayList<>();
         toppings.add(topping);
         toppings.add(topping2);
 
-        Sandwich sandwich = new Sandwich(2, 4, toppings, 1, 1);
+        Sandwich sandwich = new Sandwich(2, 4, toppings, extraTopping,1, 1);
 
         assertEquals(new BigDecimal("1.75"),sandwich.toppingPrice());
     }
@@ -50,10 +53,11 @@ class SandwichTest {
         Topping topping = new Topping("american");
         Topping topping2 = new Topping("ham");
         List<Topping> toppings = new ArrayList<>();
+        List<Topping> extraTopping = new ArrayList<>();
         toppings.add(topping);
         toppings.add(topping2);
 
-        Sandwich sandwich = new Sandwich(2, 4, toppings, 1, 1);
+        Sandwich sandwich = new Sandwich(2, 4, toppings, extraTopping,1, 1);
 
         assertEquals(new BigDecimal("7.25"),sandwich.getPrice());
     }

@@ -82,6 +82,7 @@ public class UserInterface {
 
     public void addSandwich(){
         List<Topping> toppingList = new ArrayList<>();
+        List<Topping> extraTopping = new ArrayList<>();
         //order = new Order();
         Topping topping = new Topping();
         Sandwich sandwich = new Sandwich();
@@ -103,16 +104,25 @@ public class UserInterface {
                 Your choice:\s""");
         System.out.println();
         int meatToppings;
+        String extraMeat;
         do {
+            String toppingName = "";
             meatToppings = promptForIntMenuOption("""
                     Add a Meat (0 when you're done):
                       1) Steak   2) Ham   3) Salami   4) Roast Beef   5) Chicken   6) Bacon
                     Your choice:\s""",0,6);
             switch (meatToppings){
                 case 1,2,3,4,5,6->{
-                    String toppingName = topping.returnMeatToppingName(meatToppings);
-                    topping = new Topping(toppingName);
-                    toppingList.add(topping);
+                    toppingName = topping.returnMeatToppingName(meatToppings);
+                    //topping =
+                    toppingList.add(new Topping(toppingName));
+                }
+            }
+            if(meatToppings >= 1 && meatToppings <= 6) {
+                extraMeat = promptForYesNoMenuOption("Extra " + toppingName + " ? (y/n): ");
+                if (extraMeat.toLowerCase().trim().equals("y")) {//String extraToppingName = topping.returnMeatToppingName(extraMeat);
+                    //topping = new Topping(extraMeat);
+                    extraTopping.add(new Topping(toppingName));
                 }
             }
         }while(meatToppings != 0);
@@ -174,7 +184,7 @@ public class UserInterface {
                      1) Yes   2) No
                    Your choice:\s""",1,2);
         //boolean haveItToasted = sandwich.haveItToasted(toastingOption);
-        Sandwich sandwichOrder = new Sandwich(breadChoice, sandwichSize, toppingList, sauceChoice, toastingOption);
+        Sandwich sandwichOrder = new Sandwich(breadChoice, sandwichSize, toppingList, extraTopping, sauceChoice, toastingOption);
         order.addMenuItem(sandwichOrder);
 
     }
@@ -269,6 +279,18 @@ public class UserInterface {
                 }
             }
             System.out.print("\nPlease Enter a Number Option 4, 8 or 12.");
+        }
+    }
+
+    private String promptForYesNoMenuOption(String userInput){
+        while (true) {
+            String ynChoice = promptForString(userInput);
+            boolean answerChoice = ynChoice.equalsIgnoreCase("y") || ynChoice.equalsIgnoreCase("n");
+            if(answerChoice){
+                return ynChoice;
+
+            }
+            System.out.print("\nPlease Enter a Y or N\n");
         }
     }
 }
