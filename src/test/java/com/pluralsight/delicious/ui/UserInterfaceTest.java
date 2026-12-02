@@ -15,7 +15,7 @@ class UserInterfaceTest {
     void addSandwich_shouldReturnSandwich() {
         List<Topping> toppings = new ArrayList<>();
         List<Topping> extraTopping = new ArrayList<>();
-        Sandwich sandwichOrder = new Sandwich(2, 4, toppings, extraTopping,1, 1);
+        Sandwich sandwichOrder = new Sandwich(2, 4, toppings, extraTopping,1, 1,1);
         Topping topping = new Topping("american");
         Topping topping2 = new Topping("ham");
 
@@ -30,7 +30,7 @@ class UserInterfaceTest {
     void returnHaveItToasted_shouldReturnToasted() {
         List<Topping> toppings = new ArrayList<>();
         List<Topping> extraTopping = new ArrayList<>();
-        Sandwich sandwichOrder = new Sandwich(2, 4, toppings, extraTopping,1, 1);
+        Sandwich sandwichOrder = new Sandwich(2, 4, toppings, extraTopping,1,1, 1);
         Topping topping = new Topping("american");
         Topping topping2 = new Topping("ham");
 

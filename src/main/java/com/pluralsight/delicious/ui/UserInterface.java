@@ -181,16 +181,20 @@ public class UserInterface {
                    Add a Side (0 when you're done):
                      1) Au Jus   2) Sauce
                    Your choice:\s""",1,2);
-        String sideName = sandwich.returnSideName(sides);
-        topping = new Topping(sideName);
-        toppingList.add(topping);
+//        int sides = promptForIntMenuOption("""
+//                   Add a Side (0 when you're done):
+//                     1) Au Jus   2) Sauce
+//                   Your choice:\s""",1,2);
+//        String sideName = sandwich.returnSideName(sides);
+//        topping = new Topping(sideName);
+//        toppingList.add(topping);
         System.out.println();
         int toastingOption = promptForIntMenuOption("""
                    Toast Sandwich?
                      1) Yes   2) No
                    Your choice:\s""",1,2);
         //boolean haveItToasted = sandwich.haveItToasted(toastingOption);
-        Sandwich sandwichOrder = new Sandwich(breadChoice, sandwichSize, toppingList, extraTopping, sauceChoice, toastingOption);
+        Sandwich sandwichOrder = new Sandwich(breadChoice, sandwichSize, toppingList, extraTopping, sauceChoice, sides, toastingOption);
         order.addMenuItem(sandwichOrder);
 
     }

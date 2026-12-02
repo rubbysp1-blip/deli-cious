@@ -6,7 +6,7 @@ import java.util.List;
 public class Sandwich extends MenuItem{
     private int bread;
     private int sauce;
-    private String side;
+    private int side;
     private int size;
     private BigDecimal sandwichPrice;
     private List<Topping> toppings;
@@ -29,13 +29,14 @@ public class Sandwich extends MenuItem{
         this.haveItToasted = haveItToasted;
     }
 
-    public Sandwich(int bread, int size, List<Topping> topping, List<Topping> extraToppings, int sauce, int haveItToasted) {
+    public Sandwich(int bread, int size, List<Topping> topping, List<Topping> extraToppings, int sauce, int side, int haveItToasted) {
         super("Sandwich");
         this.bread = bread;
         this.size = size;
         this.toppings = topping;
         this.extraToppings = extraToppings;
         this.sauce = sauce;
+        this.side = side;
         this.haveItToasted = haveItToasted;
     }
 
@@ -155,16 +156,40 @@ public class Sandwich extends MenuItem{
 
     }
 
-//    public void setSauce(String sauce) {
-//        this.sauce = sauce;
-//    }
+    public String getSideName  () {
+        String sideName = "";
+        switch (side){
+            case 1-> { sideName = sides[0];}
+            case 2-> { sideName = sides[1];}
+        }
+        return sideName;
 
-    public String getSide() {
-        return side;
     }
 
-    public void setSide(String side) {
-        this.side = side;
+//    public void setSauce(String side) {
+//        this.side = side;
+//    }
+
+//    public String getSide() {
+//        return side;
+//    }
+
+//    public void setSide(String side) {
+//        this.side = side;
+//    }
+    public String isToasted(){
+        String toast = "No";
+        if(haveItToasted().equals(true)){
+            toast = "Yes";
+        }
+        return toast;
+
+//        String toast = "";
+//        switch (haveItToasted){
+//            case 1-> toast = "Toasted";
+//            case 2-> toast = "Not Toasted";
+//        }
+//        return toast;
     }
 
     public BigDecimal setSandwichPrice(){
@@ -220,7 +245,8 @@ public class Sandwich extends MenuItem{
             result += "    - Extra " + extra.getName() + "\n";
         }
         result += "  Sauce: " + getSauce() + "\n" +
-                "  Side: " + (side == null ? "None" : side) + "\n"; //+
+                "  Side: " + (getSideName() == null ? "None" : getSideName()) + "\n" +
+                "  Toasted: " + isToasted() + "\n"; //+
 //                "--------------------------------\n" +
 //                String.format("Total: %22s%n", "$" + price) +
 //                "================================";
