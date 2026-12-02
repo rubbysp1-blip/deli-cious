@@ -25,7 +25,7 @@ public class Chip extends MenuItem{
 
     @Override
     public String toString() {
-        return "Chip|" +
-                "Type:" + type;
+        return "Chip\n" +
+                "  Type: " + type + "\n";
     }
 }

@@ -62,8 +62,8 @@ public class Drink extends MenuItem{
 
     @Override
     public String toString() {
-        return "Drink|" +
-                " Size: " + getSize(size) +
-                " Flavor: " + getFlavor();
+        return "Drink\n" +
+                "  Size: " + getSize(size) + "\n" +
+                "  Flavor: " + getFlavor() + "\n";
     }
 }

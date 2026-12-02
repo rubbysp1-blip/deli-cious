@@ -10,7 +10,7 @@ import java.util.Scanner;
 public class UserInterface {
     public Scanner input = new Scanner(System.in);
     private ReceiptFileManager receiptFileManager;
-    private Order order;
+    private Order order = new Order();
 
     public UserInterface() {
         receiptFileManager = new ReceiptFileManager();
@@ -69,28 +69,27 @@ public class UserInterface {
                 default -> System.out.println("Sorry Not An Option. Try Again!");
 
             }
-            System.out.println("""
-                    
-                    \t\tOrder Items
-                    -----------------------------------""");
-            order.orderItems();
-            System.out.println(order.getTotalPrice());
+            System.out.println("================================\n" +
+                    "          ORDER DETAILS\n" +
+                    "================================");
+                    order.orderItems();
+            //System.out.println(order.getTotalPrice());
         }while (command != 0);
     }
 
     public void addSandwich(){
         List<Topping> toppingList = new ArrayList<>();
-        order = new Order();
+        //order = new Order();
         Topping topping = new Topping();
         Sandwich sandwich = new Sandwich();
-        int breadChoice = promptForInt("""
+        int breadChoice = promptForIntMenuOption("""
                 
                 Select Your Bread:
                   1) White
                   2) Wheat
                   3) Rye
                   4) Wrap
-                Your choice:\s""");
+                Your choice:\s""",4);
         //String breadType = sandwich.returnBreadName(breadChoice);
         int sandwichSize = promptForInt("""
                 
@@ -102,10 +101,10 @@ public class UserInterface {
         System.out.println();
         int meatToppings;
         do {
-            meatToppings = promptForInt("""
+            meatToppings = promptForIntMenuOption("""
                     Add a Meat (0 when you're done):
                       1) Steak   2) Ham   3) Salami   4) Roast Beef   5) Chicken   6) Bacon
-                    Your choice:\s""");
+                    Your choice:\s""",6);
             switch (meatToppings){
                 case 1,2,3,4,5,6->{
                     String toppingName = topping.returnMeatToppingName(meatToppings);
@@ -117,10 +116,10 @@ public class UserInterface {
         System.out.println();
         int cheeseToppings;
         do {
-            cheeseToppings = promptForInt("""
+            cheeseToppings = promptForIntMenuOption("""
                     Add a Cheese (0 when you're done):
                       1) American   2) Provolone   3) Cheddar   4) Swiss
-                    Your choice:\s""");
+                    Your choice:\s""",4);
             switch (cheeseToppings){
                 case 1,2,3,4->{
                     String toppingName = topping.returnCheeseToppingName(cheeseToppings);
@@ -132,11 +131,11 @@ public class UserInterface {
         System.out.println();
         int regularToppings;
         do {
-            regularToppings = promptForInt("""
+            regularToppings = promptForIntMenuOption("""
                     Add a Regular Topping (0 when you're done):
                       1) Lettuce   2) Peppers   3) Onions   4) Tomatoes
                       5) jalapeños 6) cucumbers 7) pickles 8) guacamole 9) mushrooms
-                    Your choice:\s""");
+                    Your choice:\s""",9);
             switch (regularToppings){
                 case 1,2,3,4,5,6,7,8,9->{
                     String toppingName = topping.returnRegularToppingName(regularToppings);
@@ -148,29 +147,29 @@ public class UserInterface {
         System.out.println();
         //int sauce;
         //do {
-        int sauceChoice = promptForInt("""
+        int sauceChoice = promptForIntMenuOption("""
                     Add a Sauce (0 when you're done):
                       1) Mayo   2) Mustard   3) Ketchup
                       4) Italian   5) Thousand Island   6) Vinaigrette
-                    Your choice:\s""");
+                    Your choice:\s""",6);
             //String sauceName = sandwich.returnSauceName(sauce);
 //            String sauceName = sandwich.getSauce();
 //            topping = new Topping(sauceName);
 //            toppingList.add(topping);
         //}while(sauce != 0);
         System.out.println();
-        int sides = promptForInt("""
+        int sides = promptForIntMenuOption("""
                    Add a Side (0 when you're done):
                      1) Au Jus   2) Sauce
-                   Your choice:\s""");
+                   Your choice:\s""",2);
         String sideName = sandwich.returnSideName(sides);
         topping = new Topping(sideName);
         toppingList.add(topping);
         System.out.println();
-        int toastingOption = promptForInt("""
+        int toastingOption = promptForIntMenuOption("""
                    Toast Sandwich?
                      1) Yes   2) No
-                   Your choice:\s""");
+                   Your choice:\s""",2);
         //boolean haveItToasted = sandwich.haveItToasted(toastingOption);
         Sandwich sandwichOrder = new Sandwich(breadChoice, sandwichSize, toppingList, sauceChoice, toastingOption);
         order.addMenuItem(sandwichOrder);
@@ -243,6 +242,31 @@ public class UserInterface {
             } catch (NumberFormatException e) {
                 System.out.println("\nPlease Enter a Number Option");
             }
+        }
+    }
+
+    private int promptForIntMenuOption(String userInput, int maximum){
+        while (true) {
+            int minimum = 1;
+            int numberChoice = promptForInt(userInput);
+            if(numberChoice >= minimum && numberChoice <= maximum){
+                return numberChoice;
+
+            }
+            System.out.printf("\nPlease Enter a Number Option %d and %d.", minimum, maximum);
+        }
+    }
+
+    private int promptForIntSize(String userInput){
+        while (true) {
+            int[] menuOptions = {4, 8, 12};
+            int numberChoice = promptForInt(userInput);
+            for(int option : menuOptions){
+                if(numberChoice == option){
+                    return option;
+                }
+            }
+            System.out.print("\nPlease Enter a Number Option 4, 8 or 12.");
         }
     }
 }

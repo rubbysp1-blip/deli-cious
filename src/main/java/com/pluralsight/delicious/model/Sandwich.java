@@ -159,13 +159,36 @@ public class Sandwich extends MenuItem{
         return null;
     }
 
+//    @Override
+//    public String toString() {
+//        return "Sandwich|" +
+//                " bread: " + getBreadName() + '\'' +
+//                " toppings: " + toppings +
+//                " sauce: " + getSauce() + '\'' +
+//                " side: " + side + '\'' +
+//                " size: " + size + "\"";
+//    }
+
     @Override
     public String toString() {
-        return "Sandwich|" +
-                " bread: " + getBreadName() + '\'' +
-                " toppings: " + toppings +
-                " sauce: " + getSauce() + '\'' +
-                " side: " + side + '\'' +
-                " size: " + size + "\"";
+        String result = //"================================\n" +
+//                "          ORDER DETAILS\n" +
+//                "================================\n\n" +
+                "Sandwich\n" +
+                "  Bread: " + getBreadName() + "\n" +
+                "  Size: " + size + "\"" + "\n" +
+                "  Toppings:\n";
+
+        for (Topping topping : toppings) {
+            result += "    - " + topping.getName() + "\n";
+        }
+
+        result += "  Sauce: " + getSauce() + "\n" +
+                "  Side: " + (side == null ? "None" : side) + "\n"; //+
+//                "--------------------------------\n" +
+//                String.format("Total: %22s%n", "$" + price) +
+//                "================================";
+
+        return result;
     }
 }

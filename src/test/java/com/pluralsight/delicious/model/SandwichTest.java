@@ -12,7 +12,7 @@ class SandwichTest {
 
     @org.junit.jupiter.api.Test
     void toppingPrice_shouldReturnMeatPrice() {
-        Topping topping = new Topping(true, "roast beef");
+        Topping topping = new Topping("roast beef");
         List<Topping> toppings = new ArrayList<>();
         toppings.add(topping);
 
@@ -23,7 +23,7 @@ class SandwichTest {
 
     @Test
     void toppingPrice_shouldReturnCheesePrice() {
-        Topping topping = new Topping(true, "american");
+        Topping topping = new Topping("american");
         List<Topping> toppings = new ArrayList<>();
         toppings.add(topping);
 
@@ -34,8 +34,8 @@ class SandwichTest {
 
     @Test
     void toppingPrice_shouldReturnAllToppingPrice() {
-        Topping topping = new Topping(true, "american");
-        Topping topping2 = new Topping(true, "ham");
+        Topping topping = new Topping("american");
+        Topping topping2 = new Topping("ham");
         List<Topping> toppings = new ArrayList<>();
         toppings.add(topping);
         toppings.add(topping2);
@@ -47,8 +47,8 @@ class SandwichTest {
 
     @Test
     void getPrice_shouldReturnSandwichTotalPrice() {
-        Topping topping = new Topping(true, "american");
-        Topping topping2 = new Topping(true, "ham");
+        Topping topping = new Topping("american");
+        Topping topping2 = new Topping("ham");
         List<Topping> toppings = new ArrayList<>();
         toppings.add(topping);
         toppings.add(topping2);
