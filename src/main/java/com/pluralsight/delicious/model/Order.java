@@ -25,9 +25,14 @@ public class Order {
     }
 
     public void orderItems(){
-        for(MenuItem menuItem : menuItems){
-            System.out.println(menuItem + " " +
-                    String.format("Price: %22s%n", "$" + menuItem.getPrice()));
+        if(!menuItems.isEmpty()) {
+            for(MenuItem menuItem : menuItems){
+                System.out.println(menuItem + " " +
+                        String.format("Price: %22s%n", "$" + menuItem.getPrice()));
+
+            }
+        }else{
+            System.out.println(" No Items Added To This Order :) ");
         }
     }
 }

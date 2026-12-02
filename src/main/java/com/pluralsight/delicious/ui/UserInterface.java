@@ -70,7 +70,7 @@ public class UserInterface {
 
 
             }
-            if(command >= 1 && command <= 4){
+            if(command >= 1 && command <= 3){
                 System.out.println("================================\n" +
                         "          ORDER DETAILS\n" +
                         "================================");
@@ -223,7 +223,15 @@ public class UserInterface {
     }
 
     public void checkOut(){
-        System.out.println("Ola");
+        System.out.println("""
+                
+                ================================
+                          ORDER DETAILS
+                ================================""");
+        order.orderItems();
+        System.out.println("================================\n" +
+                "          Total: " + order.getTotalPrice());
+        int confirmCancelOrder = promptForIntMenuOption("  1) Confirm   2)Cancel Order", 1, 2);
     }
 
     private String promptForDrinkSizeString(String prompt) {
