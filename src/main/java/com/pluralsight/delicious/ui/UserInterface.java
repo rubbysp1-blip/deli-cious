@@ -180,7 +180,7 @@ public class UserInterface {
         int sides = promptForIntMenuOption("""
                    Add a Side (0 when you're done):
                      1) Au Jus   2) Sauce
-                   Your choice:\s""",1,2);
+                   Your choice:\s""",0,2);
 //        int sides = promptForIntMenuOption("""
 //                   Add a Side (0 when you're done):
 //                     1) Au Jus   2) Sauce

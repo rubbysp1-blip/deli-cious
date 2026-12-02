@@ -157,7 +157,7 @@ public class Sandwich extends MenuItem{
     }
 
     public String getSideName  () {
-        String sideName = "";
+        String sideName = null;
         switch (side){
             case 1-> { sideName = sides[0];}
             case 2-> { sideName = sides[1];}
