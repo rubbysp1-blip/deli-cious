@@ -22,7 +22,6 @@ a drink, chips and modify your sandwich.
 ## Screenshots
 
 ![delicious-diagram](images/delicious-diagram.png)
-
 ![order-screen](images/order-screen.png)
 
 ## Interesting code

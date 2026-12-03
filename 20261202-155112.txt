@@ -1,7 +1,0 @@
-Chip
-  Type: Hot Cheetos
- Price:                  $1.50
-Drink
-  Size: Large
-  Flavor: Dr.Pepper
- Price:                  $3.00

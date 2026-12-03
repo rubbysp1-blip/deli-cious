@@ -124,18 +124,6 @@ public class Sandwich extends MenuItem{
         return breadName;
     }
 
-    public Boolean haveItToasted(){
-        boolean toasted = false;
-        if (haveItToasted == 1) {
-            toasted = true;
-        }
-        return toasted;
-    }
-
-    public int getBread() {
-        return bread;
-    }
-
     public String getSauce() {
         String sauceName = "";
         switch (sauce){
@@ -158,14 +146,6 @@ public class Sandwich extends MenuItem{
         return sideName;
     }
 
-    public String isToasted(){
-        String toast = "No";
-        if(haveItToasted().equals(true)){
-            toast = "Yes";
-        }
-        return toast;
-    }
-
     public BigDecimal setSandwichPrice(){
         sandwichPrice = BigDecimal.ZERO;
         switch (size){
@@ -174,6 +154,26 @@ public class Sandwich extends MenuItem{
             case 12-> sandwichPrice = TWELVEINCHBREAD;
         }
         return sandwichPrice;
+    }
+
+    public Boolean haveItToasted(){
+        boolean toasted = false;
+        if (haveItToasted == 1) {
+            toasted = true;
+        }
+        return toasted;
+    }
+
+    public String isToasted(){
+        String toast = "No";
+        if(haveItToasted().equals(true)){
+            toast = "Yes";
+        }
+        return toast;
+    }
+
+    public int getBread() {
+        return bread;
     }
 
     @Override

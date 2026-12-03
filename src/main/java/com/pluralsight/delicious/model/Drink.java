@@ -25,7 +25,7 @@ public class Drink extends MenuItem{
 
     }
 
-    public String getSize(String size) {
+    private String getSize() {
         if(size.equalsIgnoreCase("small")){
             return SIZESMALL;
         } else if (size.equalsIgnoreCase("medium")) {
@@ -53,7 +53,7 @@ public class Drink extends MenuItem{
     @Override
     public String toString() {
         return "Drink\n" +
-                "  Size: " + getSize(size) + "\n" +
+                "  Size: " + getSize() + "\n" +
                 "  Flavor: " + getFlavor() + "\n";
     }
 }
