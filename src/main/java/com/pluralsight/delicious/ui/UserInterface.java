@@ -77,7 +77,6 @@ public class UserInterface {
         List<Topping> toppingList = new ArrayList<>();
         List<Topping> extraTopping = new ArrayList<>();
         Topping topping = new Topping();
-        Sandwich sandwich = new Sandwich();
         int breadChoice = promptForIntMenuOption("""
                 
                 Select Your Bread:
@@ -170,6 +169,7 @@ public class UserInterface {
                    Your choice:\s""",1,2);
         Sandwich sandwichOrder = new Sandwich(breadChoice, sandwichSize, toppingList, extraTopping, sauceChoice, sides, toastingOption);
         order.addMenuItem(sandwichOrder);
+        pressEnterToContinue();
     }
 
     public void addDrink(){
@@ -183,12 +183,14 @@ public class UserInterface {
         String drinkFlavor = promptForString("Enter Drink Flavor: ");
         Drink drink = new Drink(size, drinkFlavor);
         order.addMenuItem(drink);
+        pressEnterToContinue();
     }
 
     public void addChips(){
         String chipsType = promptForString("Enter What Type of Chips: ");
         Chip chip = new Chip(chipsType);
         order.addMenuItem(chip);
+        pressEnterToContinue();
     }
 
     public void checkOut(){
@@ -208,11 +210,19 @@ public class UserInterface {
         if(confirmCancelOrder == 1){
             receiptFileManager = new ReceiptFileManager(order);
             receiptFileManager.saveReceipt();
+            pressEnterToContinue();
             runHomeScreen();
         }else{
             order = new Order();
+            pressEnterToContinue();
             runHomeScreen();
         }
+    }
+
+    private void pressEnterToContinue() {
+        System.out.println();
+        System.out.print("Press Enter to go back to the menu...");
+        input.nextLine();
     }
 
     private String promptForDrinkSizeString(String prompt) {
