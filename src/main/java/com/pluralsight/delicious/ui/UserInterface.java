@@ -10,7 +10,6 @@ import java.util.Scanner;
 public class UserInterface {
     public Scanner input = new Scanner(System.in);
     private ReceiptFileManager receiptFileManager;
-    //private Order order = new Order();
 
     public UserInterface() {
     }
