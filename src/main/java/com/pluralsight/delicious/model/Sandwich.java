@@ -158,17 +158,6 @@ public class Sandwich extends MenuItem{
         return sideName;
     }
 
-//    public void setSauce(String side) {
-//        this.side = side;
-//    }
-
-//    public String getSide() {
-//        return side;
-//    }
-
-//    public void setSide(String side) {
-//        this.side = side;
-//    }
     public String isToasted(){
         String toast = "No";
         if(haveItToasted().equals(true)){
@@ -187,31 +176,12 @@ public class Sandwich extends MenuItem{
         return sandwichPrice;
     }
 
-//    public int isHaveItToasted() {
-//        return haveItToasted;
-//    }
-
     @Override
     public BigDecimal getPrice(){
         BigDecimal sandwichTotalPrice = BigDecimal.ZERO;
         sandwichTotalPrice = sandwichTotalPrice.add(toppingPrice()).add(extraToppingPrice()).add(setSandwichPrice());
         return sandwichTotalPrice;
     }
-
-//    @Override
-//    public String getDescription(){
-//        return null;
-//    }
-
-//    @Override
-//    public String toString() {
-//        return "Sandwich|" +
-//                " bread: " + getBreadName() + '\'' +
-//                " toppings: " + toppings +
-//                " sauce: " + getSauce() + '\'' +
-//                " side: " + side + '\'' +
-//                " size: " + size + "\"";
-//    }
 
     @Override
     public String toString() {

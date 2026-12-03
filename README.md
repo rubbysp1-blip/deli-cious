@@ -21,16 +21,26 @@ a drink, chips and modify your sandwich.
 
 ## Screenshots
 
-![delicious-diagram.png](images/delicious-diagram.png)
+![delicious-diagram](images/delicious-diagram.png)
 
-![order-screen.png](images/order-screen.png)
+![order-screen](images/order-screen.png)
 
 ## Interesting code
 
 [One piece of code you're proud of, and a sentence about why.]
+It was interesting to create a helper for the menu options so each could be modified
+to there number options. The helper method help me a lot and I struggled a bit.
 
 ```java
-[your code here]
+private int promptForIntMenuOption(String userInput, int minimum, int maximum){
+    while (true) {
+        int numberChoice = promptForInt(userInput);
+        if(numberChoice >= minimum && numberChoice <= maximum){
+            return numberChoice;
+        }
+        System.out.printf("\nPlease Enter a Number Option %d through %d.\n", minimum, maximum);
+    }
+}
 ```
 
 ## Author
