@@ -10,7 +10,7 @@ import java.util.Scanner;
 public class UserInterface {
     public Scanner input = new Scanner(System.in);
     private ReceiptFileManager receiptFileManager;
-    private Order order = new Order();
+    //private Order order = new Order();
 
     public UserInterface() {
     }
@@ -40,6 +40,7 @@ public class UserInterface {
     }
 
     public void runOrderScreen(){
+        Order order = new Order();
         int command;
         do {
             command = promptForInt("""                  
@@ -51,10 +52,10 @@ public class UserInterface {
                     Enter Option:\s""");
 
             switch (command) {
-                case 1 -> addSandwich();
-                case 2 -> addDrink();
-                case 3 -> addChips();
-                case 4 -> checkOut();
+                case 1 -> addSandwich(order);
+                case 2 -> addDrink(order);
+                case 3 -> addChips(order);
+                case 4 -> checkOut(order);
                 case 0 -> {
                     System.out.println("\nOrder Was Canceled");
                     order = new Order();
@@ -73,7 +74,7 @@ public class UserInterface {
         }while (command != 0);
     }
 
-    public void addSandwich(){
+    public void addSandwich(Order order){
         List<Topping> toppingList = new ArrayList<>();
         List<Topping> extraTopping = new ArrayList<>();
         Topping topping = new Topping();
@@ -172,7 +173,7 @@ public class UserInterface {
         pressEnterToContinue();
     }
 
-    public void addDrink(){
+    public void addDrink(Order order){
         String size = promptForDrinkSizeString("""
                 
                 Choose Drink Size
@@ -186,14 +187,14 @@ public class UserInterface {
         pressEnterToContinue();
     }
 
-    public void addChips(){
+    public void addChips(Order order){
         String chipsType = promptForString("Enter What Type of Chips: ");
         Chip chip = new Chip(chipsType);
         order.addMenuItem(chip);
         pressEnterToContinue();
     }
 
-    public void checkOut(){
+    public void checkOut(Order order){
         System.out.println("""
                 
                 ================================
