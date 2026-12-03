@@ -1,6 +1,7 @@
 # POS Delicious
 
-[One or two sentences: what the app does and who it's for.]
+The app is a point of sale system for a deli store that allows you to order
+a drink, chips and modify your sandwich. 
 
 ## Features
 
@@ -16,13 +17,13 @@
 
 1. Clone the repository and open it in IntelliJ
 2. Run `App.java`
-3. Type an number option
+3. Type a number option
 
 ## Screenshots
 
 ![delicious-diagram.png](images/delicious-diagram.png)
 
-![Another screen](images/[another-screen].png)
+![order-screen.png](images/order-screen.png)
 
 ## Interesting code
 

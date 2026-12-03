@@ -11,13 +11,6 @@ public class Chip extends MenuItem{
         this.type = type;
     }
 
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
-    }
     @Override
     public BigDecimal getPrice() {
         return PRICE;

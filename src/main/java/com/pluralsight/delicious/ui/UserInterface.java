@@ -13,12 +13,9 @@ public class UserInterface {
     private Order order = new Order();
 
     public UserInterface() {
-        //receiptFileManager = new ReceiptFileManager();
     }
 
     public void runHomeScreen(){
-
-        //init();
         System.out.println("\n Welcome to Deli-cious!!");
         while (true){
 
@@ -38,7 +35,6 @@ public class UserInterface {
                     System.out.println("\nGoodbye! Thank You For Stopping By.");
                     System.exit(0);
                 }
-
             }
         }
     }
@@ -60,14 +56,11 @@ public class UserInterface {
                 case 3 -> addChips();
                 case 4 -> checkOut();
                 case 0 -> {
-                    //Cancel order and go back to home screen
                     System.out.println("\nOrder Was Canceled");
                     order = new Order();
                     runHomeScreen();
                 }
                 default -> System.out.println("Sorry Not An Option. Try Again!");
-
-
             }
             if(command >= 1 && command <= 3){
                 System.out.println("""
@@ -76,7 +69,6 @@ public class UserInterface {
                                   ORDER DETAILS
                         ================================""");
                 System.out.println(order.orderItems());
-                //System.out.println(order.getTotalPrice());
             }
         }while (command != 0);
     }
@@ -84,7 +76,6 @@ public class UserInterface {
     public void addSandwich(){
         List<Topping> toppingList = new ArrayList<>();
         List<Topping> extraTopping = new ArrayList<>();
-        //order = new Order();
         Topping topping = new Topping();
         Sandwich sandwich = new Sandwich();
         int breadChoice = promptForIntMenuOption("""
@@ -95,7 +86,6 @@ public class UserInterface {
                   3) Rye
                   4) Wrap
                 Your choice:\s""",0,4);
-        //String breadType = sandwich.returnBreadName(breadChoice);
         int sandwichSize = promptForIntSize("""
                 
                 Select Sandwich Size:
@@ -115,14 +105,12 @@ public class UserInterface {
             switch (meatToppings){
                 case 1,2,3,4,5,6->{
                     toppingName = topping.returnMeatToppingName(meatToppings);
-                    //topping =
                     toppingList.add(new Topping(toppingName));
                 }
             }
             if(meatToppings >= 1 && meatToppings <= 6) {
                 extraMeat = promptForYesNoMenuOption("Extra " + toppingName + " ? (y/n): ");
-                if (extraMeat.toLowerCase().trim().equals("y")) {//String extraToppingName = topping.returnMeatToppingName(extraMeat);
-                    //topping = new Topping(extraMeat);
+                if (extraMeat.toLowerCase().trim().equals("y")) {
                     extraTopping.add(new Topping(toppingName));
                 }
             }
@@ -165,39 +153,23 @@ public class UserInterface {
             }
         }while(regularToppings != 0);
         System.out.println();
-        //int sauce;
-        //do {
         int sauceChoice = promptForIntMenuOption("""
                     Add a Sauce (0 when you're done):
                       1) Mayo   2) Mustard   3) Ketchup
                       4) Italian   5) Thousand Island   6) Vinaigrette
                     Your choice:\s""",0,6);
-            //String sauceName = sandwich.returnSauceName(sauce);
-//            String sauceName = sandwich.getSauce();
-//            topping = new Topping(sauceName);
-//            toppingList.add(topping);
-        //}while(sauce != 0);
         System.out.println();
         int sides = promptForIntMenuOption("""
                    Add a Side (0 when you're done):
                      1) Au Jus   2) Sauce
                    Your choice:\s""",0,2);
-//        int sides = promptForIntMenuOption("""
-//                   Add a Side (0 when you're done):
-//                     1) Au Jus   2) Sauce
-//                   Your choice:\s""",1,2);
-//        String sideName = sandwich.returnSideName(sides);
-//        topping = new Topping(sideName);
-//        toppingList.add(topping);
         System.out.println();
         int toastingOption = promptForIntMenuOption("""
                    Toast Sandwich?
                      1) Yes   2) No
                    Your choice:\s""",1,2);
-        //boolean haveItToasted = sandwich.haveItToasted(toastingOption);
         Sandwich sandwichOrder = new Sandwich(breadChoice, sandwichSize, toppingList, extraTopping, sauceChoice, sides, toastingOption);
         order.addMenuItem(sandwichOrder);
-
     }
 
     public void addDrink(){
@@ -211,16 +183,12 @@ public class UserInterface {
         String drinkFlavor = promptForString("Enter Drink Flavor: ");
         Drink drink = new Drink(size, drinkFlavor);
         order.addMenuItem(drink);
-//        System.out.println("-----------------------------------");
-//        order.orderItems();
     }
 
     public void addChips(){
         String chipsType = promptForString("Enter What Type of Chips: ");
         Chip chip = new Chip(chipsType);
         order.addMenuItem(chip);
-//        System.out.println("-----------------------------------");
-//        order.orderItems();
     }
 
     public void checkOut(){
@@ -294,7 +262,6 @@ public class UserInterface {
             int numberChoice = promptForInt(userInput);
             if(numberChoice >= minimum && numberChoice <= maximum){
                 return numberChoice;
-
             }
             System.out.printf("\nPlease Enter a Number Option %d through %d.\n", minimum, maximum);
         }
@@ -319,7 +286,6 @@ public class UserInterface {
             boolean answerChoice = ynChoice.equalsIgnoreCase("y") || ynChoice.equalsIgnoreCase("n");
             if(answerChoice){
                 return ynChoice;
-
             }
             System.out.print("\nPlease Enter a Y or N\n");
         }

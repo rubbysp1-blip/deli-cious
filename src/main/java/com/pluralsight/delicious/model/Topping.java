@@ -6,15 +6,10 @@ import java.util.List;
 
 public class Topping {
     private String name;
-    //private boolean premium;
     private String category;
     private String[] meats = {"steak", "ham", "salami", "roast beef", "chicken", "bacon"};
     private String[] cheeses = {"american", "provolone", "cheddar", "swiss"};
     private String[] regular = {"lettuce", "peppers", "onions", "tomatoes", "jalapeños", "cucumbers", "pickles", "guacamole", "mushrooms"};
-//    public Topping(boolean premium, String name) {
-//        this.premium = premium;
-//        this.name = name;
-//    }
 
     public Topping(String name) {
         this.name = name;
@@ -22,10 +17,6 @@ public class Topping {
 
     public Topping() {
     }
-
-//    public boolean isPremium(){
-//        return premium;
-//    }
 
     public String getName() {
         return name;

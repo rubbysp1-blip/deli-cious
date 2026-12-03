@@ -30,8 +30,6 @@ public class Order {
             for(MenuItem menuItem : menuItems){
                 result += menuItem + " " +
                         String.format("Price: %22s%n", "$" + menuItem.getPrice() + "\n");
-//                System.out.println(menuItem + " " +
-//                        String.format("Price: %22s%n", "$" + menuItem.getPrice()));
             }
             return result;
         }else{

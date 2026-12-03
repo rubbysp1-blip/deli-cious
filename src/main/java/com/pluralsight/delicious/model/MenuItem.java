@@ -8,7 +8,6 @@ public abstract class MenuItem {
     private BigDecimal price;
     private String description;
 
-
     public MenuItem(BigDecimal price, String description) {
         this.price = price;
         this.description = description;
@@ -20,10 +19,6 @@ public abstract class MenuItem {
 
     public BigDecimal getPrice(){
         return price;
-    }
-
-    public String getDescription() {
-        return description;
     }
 
     @Override
