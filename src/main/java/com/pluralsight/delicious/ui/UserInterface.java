@@ -238,7 +238,7 @@ public class UserInterface {
 
     private void pressEnterToContinue() {
         System.out.println();
-        System.out.print("Press Enter to go back to the menu...");
+        System.out.print("Press Enter to continue to menu...");
         input.nextLine();
     }
 
