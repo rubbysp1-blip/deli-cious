@@ -26,9 +26,8 @@ a drink, chips and modify your sandwich.
 
 ## Interesting code
 
-[One piece of code you're proud of, and a sentence about why.]
 It was interesting to create a helper for the menu options so each could be modified
-to there number options. The helper method help me a lot and I struggled a bit.
+to their number options. The helper method help me a lot and I struggled a bit.
 
 ```java
 private int promptForIntMenuOption(String userInput, int minimum, int maximum){
