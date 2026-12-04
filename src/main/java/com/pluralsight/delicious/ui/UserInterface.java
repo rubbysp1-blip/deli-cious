@@ -15,10 +15,10 @@ public class UserInterface {
     }
 
     public void runHomeScreen(){
-        System.out.println("\n Welcome to Deli-cious!!");
-        while (true){
-
-            int command = promptForInt("""                   
+        int command;
+        do {
+            System.out.println("\n Welcome to Deli-cious!!");
+            command = promptForInt("""                   
                     ~~~~~~~~~~~~~~~~~~~~~~~~~
                     
                      Select a Number From The
@@ -28,14 +28,14 @@ public class UserInterface {
                     -------------------------
                     Enter Option:\s""");
 
-            switch (command){
-                case 1-> runOrderScreen();
-                case 0-> {
+            switch (command) {
+                case 1 -> runOrderScreen();
+                case 0 -> {
                     System.out.println("\nGoodbye! Thank You For Stopping By.");
                     System.exit(0);
                 }
             }
-        }
+        }while (command != 0);
     }
 
     public void runOrderScreen(){
@@ -59,7 +59,6 @@ public class UserInterface {
                 case 0 -> {
                     System.out.println("\nOrder Was Canceled");
                     order = new Order();
-                    runHomeScreen();
                 }
                 default -> System.out.println("Sorry Not An Option. Try Again!");
             }
@@ -71,7 +70,7 @@ public class UserInterface {
                         ================================""");
                 System.out.println(order.orderItems());
             }
-        }while (command != 0);
+        }while (command != 0 && command != 4);
     }
 
     public void addSandwich(Order order){
@@ -154,7 +153,7 @@ public class UserInterface {
         }while(regularToppings != 0);
         System.out.println();
         int sauceChoice = promptForIntMenuOption("""
-                    Add a Sauce (0 when you're done):
+                    Add a Sauce:
                       1) Mayo   2) Mustard   3) Ketchup
                       4) Italian   5) Thousand Island   6) Vinaigrette
                     Your choice:\s""",0,6);
@@ -212,10 +211,10 @@ public class UserInterface {
             pressEnterToContinue();
         } else {
             System.out.println("""
-                
-                ================================
-                          ORDER DETAILS
-                ================================""");
+                    
+                    ================================
+                              ORDER DETAILS
+                    ================================""");
             System.out.println(order.orderItems());
             System.out.println("================================\n" +
                     "          Total: " + order.getTotalPrice());
@@ -228,12 +227,11 @@ public class UserInterface {
             if (confirmCancelOrder == 1) {
                 receiptFileManager = new ReceiptFileManager(order);
                 receiptFileManager.saveReceipt();
+                order.clearOrderList();
                 pressEnterToContinue();
-                runHomeScreen();
             } else {
-                order = new Order();
+                order.clearOrderList();
                 pressEnterToContinue();
-                runHomeScreen();
             }
         }
     }

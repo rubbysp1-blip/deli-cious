@@ -24,6 +24,14 @@ public class Order {
         return totalPrice;
     }
 
+    public List<MenuItem> getMenuItems() {
+        return menuItems;
+    }
+
+    public void clearOrderList(){
+        menuItems.clear();
+    }
+
     public String orderItems(){
         if(!menuItems.isEmpty()) {
             String result = "";
@@ -37,8 +45,7 @@ public class Order {
         }
     }
 
-    public List<MenuItem> getMenuItems() {
-        return menuItems;
-    }
+
+
 
 }

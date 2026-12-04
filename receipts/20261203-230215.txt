@@ -1,0 +1,4 @@
+Chip
+  Type: Doritos
+ Price:                  $1.50
+Purchase Total: 1.50
