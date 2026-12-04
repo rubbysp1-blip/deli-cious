@@ -15,10 +15,10 @@ public class Sandwich extends MenuItem{
     private String[] sides = {"au jus", "sauce"};
     private String[] breads = {"White", "Wheat", "Rye", "Wrap"};
     private String[] sauces = {"Mayo", "Mustard", "Ketchup", "Italian", "Thousand Island", "Vinaigrette"};
-    private final BigDecimal FOURINCHBREAD = new BigDecimal("5.50");
-    private final BigDecimal EIGHTINCHBREAD = new BigDecimal("7.00");
-    private final BigDecimal TWELVEINCHBREAD = new BigDecimal("8.50");
-    private final BigDecimal REGULARTOPPINGCHARGE = BigDecimal.ZERO;
+    private static final BigDecimal FOUR_INCH_BREAD = new BigDecimal("5.50");
+    private static final BigDecimal EIGHT_INCH_BREAD = new BigDecimal("7.00");
+    private static final BigDecimal TWELVE_INCH_BREAD = new BigDecimal("8.50");
+    private static final BigDecimal REGULAR_TOPPING_CHARGE = BigDecimal.ZERO;
 
 
     public Sandwich(BigDecimal price, String description, int bread, int size, List<Topping> topping, int haveItToasted) {
@@ -52,7 +52,7 @@ public class Sandwich extends MenuItem{
             }else if(size == 4 && topping.returnToppingCategory().equalsIgnoreCase("cheese")){
                 toppingPrice = toppingPrice.add(new BigDecimal("0.75"));
             }else if(size == 4 && topping.returnToppingCategory().equalsIgnoreCase("regular")){
-                toppingPrice = toppingPrice.add(REGULARTOPPINGCHARGE);
+                toppingPrice = toppingPrice.add(REGULAR_TOPPING_CHARGE);
             }
 
             if(size == 8 && topping.returnToppingCategory().equalsIgnoreCase("meat")){
@@ -60,7 +60,7 @@ public class Sandwich extends MenuItem{
             }else if(size == 8 && topping.returnToppingCategory().equalsIgnoreCase("cheese")){
                 toppingPrice = toppingPrice.add(new BigDecimal("1.50"));
             }else if(size == 8 && topping.returnToppingCategory().equalsIgnoreCase("regular")){
-                toppingPrice = toppingPrice.add(REGULARTOPPINGCHARGE);
+                toppingPrice = toppingPrice.add(REGULAR_TOPPING_CHARGE);
             }
 
             if (size == 12 && topping.returnToppingCategory().equalsIgnoreCase("meat")) {
@@ -68,7 +68,7 @@ public class Sandwich extends MenuItem{
             } else if (size == 12 && topping.returnToppingCategory().equalsIgnoreCase("cheese")) {
                 toppingPrice = toppingPrice.add(new BigDecimal("2.25"));
             } else if (size == 12 && topping.returnToppingCategory().equalsIgnoreCase("regular")) {
-                toppingPrice = toppingPrice.add(REGULARTOPPINGCHARGE);
+                toppingPrice = toppingPrice.add(REGULAR_TOPPING_CHARGE);
             }
         }
         return toppingPrice;
@@ -82,7 +82,7 @@ public class Sandwich extends MenuItem{
             } else if (size == 4 && topping.returnToppingCategory().equalsIgnoreCase("cheese")) {
                 toppingPrice = toppingPrice.add(new BigDecimal("0.30"));
             } else if (size == 4 && topping.returnToppingCategory().equalsIgnoreCase("regular")) {
-                toppingPrice = toppingPrice.add(REGULARTOPPINGCHARGE);
+                toppingPrice = toppingPrice.add(REGULAR_TOPPING_CHARGE);
             }
 
             if (size == 8 && topping.returnToppingCategory().equalsIgnoreCase("meat")) {
@@ -90,7 +90,7 @@ public class Sandwich extends MenuItem{
             } else if (size == 8 && topping.returnToppingCategory().equalsIgnoreCase("cheese")) {
                 toppingPrice = toppingPrice.add(new BigDecimal("0.60"));
             } else if (size == 8 && topping.returnToppingCategory().equalsIgnoreCase("regular")) {
-                toppingPrice = toppingPrice.add(REGULARTOPPINGCHARGE);
+                toppingPrice = toppingPrice.add(REGULAR_TOPPING_CHARGE);
             }
 
             if (size == 12 && topping.returnToppingCategory().equalsIgnoreCase("meat")) {
@@ -98,7 +98,7 @@ public class Sandwich extends MenuItem{
             } else if (size == 12 && topping.returnToppingCategory().equalsIgnoreCase("cheese")) {
                 toppingPrice = toppingPrice.add(new BigDecimal("0.90"));
             } else if (size == 12 && topping.returnToppingCategory().equalsIgnoreCase("regular")) {
-                toppingPrice = toppingPrice.add(REGULARTOPPINGCHARGE);
+                toppingPrice = toppingPrice.add(REGULAR_TOPPING_CHARGE);
             }
         }
         return toppingPrice;
@@ -149,9 +149,9 @@ public class Sandwich extends MenuItem{
     public BigDecimal setSandwichPrice(){
         sandwichPrice = BigDecimal.ZERO;
         switch (size){
-            case 4-> sandwichPrice = FOURINCHBREAD;
-            case 8-> sandwichPrice = EIGHTINCHBREAD;
-            case 12-> sandwichPrice = TWELVEINCHBREAD;
+            case 4-> sandwichPrice = FOUR_INCH_BREAD;
+            case 8-> sandwichPrice = EIGHT_INCH_BREAD;
+            case 12-> sandwichPrice = TWELVE_INCH_BREAD;
         }
         return sandwichPrice;
     }
