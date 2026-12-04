@@ -36,4 +36,9 @@ public class Order {
             return " No Items Added To This Order :) ";
         }
     }
+
+    public List<MenuItem> getMenuItems() {
+        return menuItems;
+    }
+
 }

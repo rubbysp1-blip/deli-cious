@@ -193,7 +193,10 @@ public class UserInterface {
         pressEnterToContinue();
     }
 
-    public void checkOut(Order order){
+    public void checkOut(Order order) {
+        List<MenuItem> items = order.getMenuItems();
+        boolean containsSandwich = false;
+        boolean containsDrinkOrChip = false;
         System.out.println("""
                 
                 ================================
@@ -202,20 +205,35 @@ public class UserInterface {
         System.out.println(order.orderItems());
         System.out.println("================================\n" +
                 "          Total: " + order.getTotalPrice());
-        int confirmCancelOrder = promptForIntMenuOption("""
-                 
-                 Would You Like To Confirm or Cancel Order:
-                 1) Confirm   2)Cancel Order
-                 Enter Option:\s""", 1, 2);
-        if(confirmCancelOrder == 1){
-            receiptFileManager = new ReceiptFileManager(order);
-            receiptFileManager.saveReceipt();
+
+        for (MenuItem item : items) {
+            if (item instanceof Sandwich) {
+                containsSandwich = true;
+            } else if (item instanceof Chip || item instanceof Drink) {
+                containsDrinkOrChip = true;
+            }
+        }
+
+        if (order.orderItems().isEmpty() || !containsSandwich && !containsDrinkOrChip) {
+            System.out.println("\nAdd Items to Order to Checkout");
             pressEnterToContinue();
-            runHomeScreen();
-        }else{
-            order = new Order();
-            pressEnterToContinue();
-            runHomeScreen();
+        } else {
+            int confirmCancelOrder = promptForIntMenuOption("""
+                    
+                    Would You Like To Confirm or Cancel Order:
+                    1) Confirm   2)Cancel Order
+                    Enter Option:\s""", 1, 2);
+
+            if (confirmCancelOrder == 1) {
+                receiptFileManager = new ReceiptFileManager(order);
+                receiptFileManager.saveReceipt();
+                pressEnterToContinue();
+                runHomeScreen();
+            } else {
+                order = new Order();
+                pressEnterToContinue();
+                runHomeScreen();
+            }
         }
     }
 
