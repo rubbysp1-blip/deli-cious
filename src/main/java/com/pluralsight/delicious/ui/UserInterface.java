@@ -42,7 +42,8 @@ public class UserInterface {
         Order order = new Order();
         int command;
         do {
-            command = promptForInt("""                  
+            command = promptForInt("""
+                    
                                            Order
                     ---------------------------------------------------
                       1) Add a Sandwich   2) Add a Drink   3) Add Chips
@@ -197,14 +198,6 @@ public class UserInterface {
         List<MenuItem> items = order.getMenuItems();
         boolean containsSandwich = false;
         boolean containsDrinkOrChip = false;
-        System.out.println("""
-                
-                ================================
-                          ORDER DETAILS
-                ================================""");
-        System.out.println(order.orderItems());
-        System.out.println("================================\n" +
-                "          Total: " + order.getTotalPrice());
 
         for (MenuItem item : items) {
             if (item instanceof Sandwich) {
@@ -218,6 +211,14 @@ public class UserInterface {
             System.out.println("\nAdd Items to Order to Checkout");
             pressEnterToContinue();
         } else {
+            System.out.println("""
+                
+                ================================
+                          ORDER DETAILS
+                ================================""");
+            System.out.println(order.orderItems());
+            System.out.println("================================\n" +
+                    "          Total: " + order.getTotalPrice());
             int confirmCancelOrder = promptForIntMenuOption("""
                     
                     Would You Like To Confirm or Cancel Order:

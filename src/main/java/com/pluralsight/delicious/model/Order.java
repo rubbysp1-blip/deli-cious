@@ -29,7 +29,7 @@ public class Order {
             String result = "";
             for(MenuItem menuItem : menuItems){
                 result += menuItem + " " +
-                        String.format("Price: %22s%n", "$" + menuItem.getPrice() + "\n");
+                        String.format("Price: %22s%n", "$" + menuItem.getPrice());
             }
             return result;
         }else{
